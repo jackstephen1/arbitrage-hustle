@@ -1,24 +1,5 @@
 [
   {
-    "id": "v1|117393725527|0",
-    "category": "cameras",
-    "title": "MINOLTA X-700 MPS Vintage 35mm Film Camera w/Lens",
-    "condition": "Used",
-    "price": 59.99,
-    "shipping_cost": 0.0,
-    "landed_cost": 64.48925,
-    "estimated_value_low": 100,
-    "estimated_value_high": 200,
-    "net_profit_low": 11.010750000000002,
-    "net_profit_high": 96.01075,
-    "discount_pct": 35.51075,
-    "url": "https://www.ebay.com/itm/117393725527?_skw=Minolta+X-700&hash=item1b55361857:g:EOsAAeSwskFqmYYi",
-    "image_url": "https://i.ebayimg.com/images/g/EOsAAeSwskFqmYYi/s-l225.jpg",
-    "seller_username": "tommygunz341_0",
-    "seller_feedback_score": 455,
-    "date_found": "2026-09-03T16:59:07.093931+00:00"
-  },
-  {
     "id": "v1|178246486337|0",
     "category": "cameras",
     "title": "Canon AE-1 Program 35mm SLR Film Camera Body Black Made in Japan-Battery Tested",
@@ -9498,5 +9479,24 @@
     "seller_username": "heritage_japan_collectibles",
     "seller_feedback_score": 418,
     "date_found": "2026-12-02T14:16:21.941207+00:00"
+  },
+  {
+    "id": "v1|206741040813|0",
+    "category": "watches",
+    "title": "SEIKO Prospex Alpinist S810-00A0 Digital Watch Black Men's From Japan",
+    "condition": "Pre-owned - Good",
+    "price": 124.23,
+    "shipping_cost": 28.0,
+    "landed_cost": 163.64725,
+    "estimated_value_low": 400,
+    "estimated_value_high": 700,
+    "net_profit_low": 166.85275,
+    "net_profit_high": 421.85275,
+    "discount_pct": 59.088187500000004,
+    "url": "https://www.ebay.com/itm/206741040813?_skw=Seiko+Alpinist&hash=item3022b9eead:g:O-gAAeSwvLlrD8~j&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7lOJpKDEU3mpunTggaao8vTUXpmg8Ma8UDJGwvaeXf1jVydqBmHc4eMg22Np7qBpcivlo8WOvwJ37wCnCo0zwh%2F1UCybMYQCnOptJJFqJHDsIagExgfrEvcctysmKqilCwqp9TCD8WSiF%2Bx8oEYWyJe0JUZtJO32a74ZXfmQEI1WU5fcPwrhMF7rCvyR%2B7vdle%2F50VFIVz9y4pU0K297hLNG3Rv1HKCp7PWFAKxG8h%2F8eey3tp8tBDqaKBmNoEejdKJ81PyIuKbXfxtHl7jwBkRYXfjWixGv2O%2BV05n5D4w%2FQ%3D%3D",
+    "image_url": "https://i.ebayimg.com/images/g/O-gAAeSwvLlrD8~j/s-l225.jpg",
+    "seller_username": "animegoodsstore_japan525",
+    "seller_feedback_score": 3771,
+    "date_found": "2026-12-02T16:31:25.133173+00:00"
   }
 ]
