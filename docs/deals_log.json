@@ -1,24 +1,5 @@
 [
   {
-    "id": "v1|147542419337|445832045683",
-    "category": "watches",
-    "title": "Orient Watch Bambino Classic Men Luxury Gift Automatic Mechanical Leather Strap",
-    "condition": "New with box and papers",
-    "price": 77.9,
-    "shipping_cost": 0.0,
-    "landed_cost": 83.7425,
-    "estimated_value_low": 120,
-    "estimated_value_high": 220,
-    "net_profit_low": 8.757499999999993,
-    "net_profit_high": 93.7575,
-    "discount_pct": 30.214583333333326,
-    "url": "https://www.ebay.com/itm/147542419337?_skw=Orient+Bambino&hash=item225a36a789:g:qCkAAeSwl01qlwAR",
-    "image_url": "https://i.ebayimg.com/images/g/qCkAAeSwl01qlwAR/s-l225.jpg",
-    "seller_username": "corioleatherllc",
-    "seller_feedback_score": 322,
-    "date_found": "2026-09-05T11:11:31.551939+00:00"
-  },
-  {
     "id": "v1|137701595017|0",
     "category": "watches",
     "title": "[NEAR MINT] Longines Conquest Ti V.H.P. Gold Men's Watch From JAPAN",
@@ -9498,5 +9479,24 @@
     "seller_username": "northernjapan",
     "seller_feedback_score": 19,
     "date_found": "2026-12-04T10:28:56.627496+00:00"
+  },
+  {
+    "id": "v1|137976462632|0",
+    "category": "cameras",
+    "title": "Minolta X-700 35mm SLR Film Camera Beston MC 28mm f/2.8 Lens Tested Working",
+    "condition": "Used",
+    "price": 67.49,
+    "shipping_cost": 0.0,
+    "landed_cost": 72.55175,
+    "estimated_value_low": 100,
+    "estimated_value_high": 200,
+    "net_profit_low": 2.9482500000000016,
+    "net_profit_high": 87.94825,
+    "discount_pct": 27.44825,
+    "url": "https://www.ebay.com/itm/137976462632?_skw=Minolta+X-700&hash=item202009bd28:g:tTcAAeSwIIJrDdxa",
+    "image_url": "https://i.ebayimg.com/images/g/tTcAAeSwIIJrDdxa/s-l225.jpg",
+    "seller_username": "cane1a",
+    "seller_feedback_score": 870,
+    "date_found": "2026-12-04T15:44:50.738222+00:00"
   }
 ]
