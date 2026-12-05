@@ -1,24 +1,5 @@
 [
   {
-    "id": "v1|287569381931|0",
-    "category": "cameras",
-    "title": "Canon AE-1 Program 35mm Film Camera With 28-135 1:4 lens",
-    "condition": "Used",
-    "price": 60.0,
-    "shipping_cost": 0.0,
-    "landed_cost": 64.5,
-    "estimated_value_low": 120,
-    "estimated_value_high": 220,
-    "net_profit_low": 28.0,
-    "net_profit_high": 113.0,
-    "discount_pct": 46.25,
-    "url": "https://www.ebay.com/itm/287569381931?_skw=Canon+AE-1+35mm&hash=item42f4788a2b:g:2IgAAeSwXr1qnYnJ",
-    "image_url": "https://i.ebayimg.com/images/g/2IgAAeSwXr1qnYnJ/s-l225.jpg",
-    "seller_username": "jmomoo.wfuotrl8",
-    "seller_feedback_score": 1384,
-    "date_found": "2026-09-06T16:03:30.527158+00:00"
-  },
-  {
     "id": "v1|227509190753|0",
     "category": "cameras",
     "title": "Olympus OM-1 35mm SLR Film Camera + Zuiko Auto-S 50mm f/1.8 Lens Untested",
@@ -9498,5 +9479,24 @@
     "seller_username": "cameratrader",
     "seller_feedback_score": 13537,
     "date_found": "2026-12-05T21:12:16.951266+00:00"
+  },
+  {
+    "id": "v1|920222814463|0",
+    "category": "watches",
+    "title": "Bulova Special Edition Lunar Pilot 96B251 Chronograph Watch Leather (WMP022393)",
+    "condition": "Pre-owned - Fair",
+    "price": 279.99,
+    "shipping_cost": 9.0,
+    "landed_cost": 310.66425,
+    "estimated_value_low": 414,
+    "estimated_value_high": 579,
+    "net_profit_low": 31.735749999999996,
+    "net_profit_high": 171.98575,
+    "discount_pct": 24.960326086956528,
+    "url": "https://www.ebay.com/itm/920222814463?_skw=Bulova+Lunar+Pilot&hash=itemd6418dd0ff:g:S~oAAeSwzCFrFJGl",
+    "image_url": "https://i.ebayimg.com/images/g/S~oAAeSwzCFrFJGl/s-l225.jpg",
+    "seller_username": "westminstermp",
+    "seller_feedback_score": 2666,
+    "date_found": "2026-12-05T22:54:27.523296+00:00"
   }
 ]
