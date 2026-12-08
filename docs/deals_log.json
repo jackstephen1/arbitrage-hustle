@@ -1,24 +1,5 @@
 [
   {
-    "id": "v1|366658567050|0",
-    "category": "cameras",
-    "title": "Canon AE-1 Program 35mm",
-    "condition": "Used",
-    "price": 80.0,
-    "shipping_cost": 0.0,
-    "landed_cost": 86.0,
-    "estimated_value_low": 120,
-    "estimated_value_high": 220,
-    "net_profit_low": 6.5,
-    "net_profit_high": 91.5,
-    "discount_pct": 28.333333333333332,
-    "url": "https://www.ebay.com/itm/366658567050?_skw=Canon+AE-1+35mm&hash=item555e8dbb8a:g:KHEAAeSwv8BqoXUf",
-    "image_url": "https://i.ebayimg.com/images/g/KHEAAeSwv8BqoXUf/s-l225.jpg",
-    "seller_username": "bugba-8623",
-    "seller_feedback_score": 42,
-    "date_found": "2026-09-09T17:05:01.484484+00:00"
-  },
-  {
     "id": "v1|298659442865|0",
     "category": "cameras",
     "title": "Olympus OM-1 MD 35mm Camera Body, Chrome (without Shoe) (Made In Japan)",
@@ -9498,5 +9479,24 @@
     "seller_username": "mikvitol-7",
     "seller_feedback_score": 16,
     "date_found": "2026-12-08T19:23:50.054665+00:00"
+  },
+  {
+    "id": "v1|860215247775|0",
+    "category": "watches",
+    "title": "Seiko Prospex Alpinist S822-00B0 Solar Digital Watch Box Manual Links",
+    "condition": "Pre-owned - Good",
+    "price": 218.26,
+    "shipping_cost": 45.0,
+    "landed_cost": 283.00449999999995,
+    "estimated_value_low": 400,
+    "estimated_value_high": 700,
+    "net_profit_low": 47.49550000000005,
+    "net_profit_high": 302.49550000000005,
+    "discount_pct": 29.248875000000012,
+    "url": "https://www.ebay.com/itm/860215247775?_skw=Seiko+Alpinist&hash=itemc848d3039f:g:ZCQAAeSwUVJrF~Jt&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7mZx7kcHsPjTH1%2BLqgrAkP9LnqcRiUmlejv14MFCTP%2FwZqH1MGjLwPLt25j3aNlr5ffNUye2gfuGgFA%2Fp826UAKW9P0JssJ1YIwz%2BI9%2FaDFFIfbo2DyWeAiAklk4xM6PuBFVx0Xipif1LsPxhYj1iOYYqiKKmlOGN%2BFon%2FXLE2VxiFBH8KLhkHXMWopH6uMpFgNgP3x1SNF7Llij4ixIHakJTOBLYVYAaqt5qyYsn5FLyszUFDHMnSGt9CS3pQc0tQ1FWOIEYkdezly0zYusjPb7r8Sw7dfxNNLK5RZ8llYpQ%3D%3D",
+    "image_url": "https://i.ebayimg.com/images/g/ZCQAAeSwUVJrF~Jt/s-l225.jpg",
+    "seller_username": "luckynekoshop",
+    "seller_feedback_score": 1801,
+    "date_found": "2026-12-08T23:57:55.573289+00:00"
   }
 ]
