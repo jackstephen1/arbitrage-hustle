@@ -1,24 +1,5 @@
 [
   {
-    "id": "v1|188909816930|0",
-    "category": "watches",
-    "title": "Vintage Longines Conquest L1.631.4 Silver Dial Quartz Men's Watch w/ Box",
-    "condition": "Pre-owned - Good",
-    "price": 250.0,
-    "shipping_cost": 5.99,
-    "landed_cost": 275.18925,
-    "estimated_value_low": 450,
-    "estimated_value_high": 700,
-    "net_profit_low": 97.81074999999998,
-    "net_profit_high": 310.31075,
-    "discount_pct": 38.84683333333333,
-    "url": "https://www.ebay.com/itm/188909816930?_skw=Longines+Conquest&hash=item2bfbe70c62:g:UFoAAeSwdWRqocS4",
-    "image_url": "https://i.ebayimg.com/images/g/UFoAAeSwdWRqocS4/s-l225.jpg",
-    "seller_username": "georgia.resell",
-    "seller_feedback_score": 2943,
-    "date_found": "2026-09-09T22:50:50.423630+00:00"
-  },
-  {
     "id": "v1|147436485357|0",
     "category": "cameras",
     "title": "Olympus OM-1 MD SLR Film Camera Body Chrome OM1 *Read #950",
@@ -9498,5 +9479,24 @@
     "seller_username": "ceegall_26",
     "seller_feedback_score": 22,
     "date_found": "2026-12-09T02:15:06.632036+00:00"
+  },
+  {
+    "id": "v1|137996609080|0",
+    "category": "watches",
+    "title": "SEIKO Prospex Alpinist Solar Watch Working Condition",
+    "condition": "Pre-owned - Good",
+    "price": 239.99,
+    "shipping_cost": 0.0,
+    "landed_cost": 257.98925,
+    "estimated_value_low": 400,
+    "estimated_value_high": 700,
+    "net_profit_low": 72.51074999999997,
+    "net_profit_high": 327.51075,
+    "discount_pct": 35.50268749999999,
+    "url": "https://www.ebay.com/itm/137996609080?_skw=Seiko+Alpinist&hash=item20213d2638:g:gNQAAeSw1hlrGab1",
+    "image_url": "https://i.ebayimg.com/images/g/gNQAAeSw1hlrGab1/s-l225.jpg",
+    "seller_username": "4-tanikawa",
+    "seller_feedback_score": 256,
+    "date_found": "2026-12-09T22:12:09.724256+00:00"
   }
 ]
