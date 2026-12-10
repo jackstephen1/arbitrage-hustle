@@ -69,6 +69,8 @@ class EbayClient:
         max_price: Optional[float] = None,
         condition: Optional[str] = None,
         limit: int = 50,
+        offset: int = 0,
+        sort: Optional[str] = None,
     ) -> List[Listing]:
         """Search live eBay listings. Returns a list of Listing objects."""
         token = self._get_token()
@@ -83,6 +85,10 @@ class EbayClient:
             filters.append(f"conditions:{{{condition}}}")
 
         params = {"q": query, "limit": limit}
+        if offset:
+            params["offset"] = offset
+        if sort:
+            params["sort"] = sort  # e.g. "newlyListed", "endingSoonest"
         if category_id:
             params["category_ids"] = category_id
         if filters:

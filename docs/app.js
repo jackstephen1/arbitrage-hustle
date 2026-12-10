@@ -153,6 +153,12 @@
     return list.sort(by);
   }
 
+  function basisLine(d) {
+    var m = d.basis && d.basis.match(/^(.*) \((\d+) comparable listings\)$/);
+    if (!m) return "";
+    return '<p class="meta basis">Priced from ' + m[2] + " other " + esc(m[1].split(":")[1].toUpperCase()) + " listings.</p>";
+  }
+
   function renderDeals() {
     var list = filteredDeals();
     $("#deal-count").textContent = list.length ? list.length + (list.length === 1 ? " watch" : " watches") + " match." : "";
@@ -168,7 +174,8 @@
         '<div class="photo">' + img + '<span class="rank" aria-hidden="true"></span></div>' +
         '<div><h3>' + esc(d.title) + (d.live ? "" : '<span class="state">no longer listed</span>') + (d.discount_pct > 60 ? '<span class="state">unusually cheap, confirm it is a complete watch</span>' : "") + "</h3>" +
         '<p class="meta">' + esc(d.condition || "Condition not stated") + (d.seller_username ? " &middot; " + esc(d.seller_username) + " (" + (d.seller_feedback || 0).toLocaleString("en-US") + ")" : "") + "</p>" +
-        '<p class="cost"><b>' + money(d.last_price) + "</b> <span>+ " + money(d.last_shipping) + " shipping, " + money(d.landed_cost) + " with tax. Resells for " + money(d.estimated_low) + " to " + money(d.estimated_high) + ".</span></p></div>" +
+        '<p class="cost"><b>' + money(d.last_price) + "</b> <span>+ " + money(d.last_shipping) + " shipping, " + money(d.landed_cost) + " with tax. Resells for " + money(d.estimated_low) + " to " + money(d.estimated_high) + ".</span></p>" +
+        basisLine(d) + "</div>" +
         '<div class="profit"><div class="big">' + money(d.net_profit_low) + '</div><div class="sub">profit after fees, up to ' + money(d.net_profit_high) + "<br>" + Math.round(d.discount_pct) + "% under resale</div>" +
         '<div class="actions"><a class="btn solid" href="' + esc(d.url) + '" target="_blank" rel="noopener">View listing</a>' +
         '<button class="btn line" data-log="' + esc(d.item_id) + '">Log purchase</button></div></div></li>';
@@ -261,7 +268,7 @@
     var top = Math.max.apply(null, c.map(function (r) { return r.listings; }));
     cm.innerHTML = '<svg viewBox="0 0 520 ' + (c.length * 56 + 10) + '" role="img" aria-label="Listings seen by category">' + c.map(function (r, i) {
       var w = Math.max(4, r.listings / top * 330), yy = i * 56 + 6;
-      return '<text x="0" y="' + (yy + 16) + '" style="font-family:Bodoni Moda,serif;font-style:italic;font-size:16px;fill:#ece4cc">' + esc(r.category) + '</text>' +
+      return '<text x="0" y="' + (yy + 16) + '" style="font-family:Bodoni Moda,serif;font-style:italic;font-size:16px;fill:#ece4cc">' + esc(r.category.replace(/_/g, " ")) + '</text>' +
         '<rect x="0" y="' + (yy + 26) + '" width="' + w + '" height="10" fill="#c4a461"/>' +
         '<text x="' + (w + 10) + '" y="' + (yy + 35) + '">' + r.listings.toLocaleString("en-US") + " listings, average " + money(r.avg_price) + "</text>";
     }).join("") + "</svg>";
@@ -276,7 +283,7 @@
     renderScanLine();
 
     var cats = Array.from(new Set(DATA.deals.map(function (d) { return d.category; })));
-    $("#f-category").insertAdjacentHTML("beforeend", cats.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c.charAt(0).toUpperCase() + c.slice(1)) + "</option>"; }).join(""));
+    $("#f-category").insertAdjacentHTML("beforeend", cats.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c.replace(/_/g, " ").replace(/^./, function (x) { return x.toUpperCase(); })) + "</option>"; }).join(""));
     $("#filters").addEventListener("input", renderDeals);
     renderDeals();
 

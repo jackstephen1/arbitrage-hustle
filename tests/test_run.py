@@ -38,3 +38,29 @@ def test_run_records_everything_and_flags_only_the_deal(tmp_path, monkeypatch):
     assert conn.execute("SELECT COUNT(*) FROM deals").fetchone()[0] == 1
     scan = conn.execute("SELECT * FROM scans").fetchone()
     assert scan["listings_seen"] == 2 and scan["deals_found"] == 1 and scan["finished_at"]
+
+
+def test_broad_category_flags_underpriced_listing_using_comparables(tmp_path, monkeypatch):
+    from categories import watches_broad
+
+    class BroadClient(FakeClient):
+        def search(self, query, category_id=None, **kw):
+            mk = lambda i, p: Listing(
+                item_id=f"v1|{i}|0", title="Seiko SKX009K Pepsi Diver", price=p, currency="USD",
+                condition="Pre-owned", url="u", image_url=None, seller_username="s",
+                seller_feedback_score=300, shipping_cost=0.0,
+            )
+            return [mk(i, 400 + i * 10) for i in range(1, 7)] + [mk(99, 150)]
+
+    monkeypatch.chdir(tmp_path)
+    os.makedirs("docs")
+    monkeypatch.setenv("ARBITRAGE_DB", str(tmp_path / "b.db"))
+    monkeypatch.setattr(deal_finder, "EbayClient", BroadClient)
+    monkeypatch.setattr(deal_finder, "ENABLED_CATEGORIES", ["watches_broad"])
+    monkeypatch.setattr(watches_broad, "SEARCH_TERMS", ["anything"])
+
+    deals = deal_finder.run()
+    assert [d.listing.item_id for d in deals] == ["v1|99|0"]
+    assert "seiko:skx009" in deals[0].notes
+    conn = db.connect(str(tmp_path / "b.db"))
+    assert "comparable listings" in conn.execute("SELECT basis FROM deals").fetchone()[0]

@@ -101,6 +101,11 @@ def connect(path: Optional[str] = None) -> sqlite3.Connection:
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     conn.executescript(SCHEMA)
+    # Lightweight migration: older databases predate the `basis` column.
+    try:
+        conn.execute("ALTER TABLE deals ADD COLUMN basis TEXT")
+    except sqlite3.OperationalError:
+        pass  # column already exists
     return conn
 
 
@@ -183,12 +188,12 @@ def record_deal(conn: sqlite3.Connection, deal: Deal, source: str = "ebay") -> N
     conn.execute(
         """INSERT OR IGNORE INTO deals
            (source, item_id, found_at, estimated_low, estimated_high, landed_cost,
-            net_profit_low, net_profit_high, discount_pct)
-           VALUES (?,?,?,?,?,?,?,?,?)""",
+            net_profit_low, net_profit_high, discount_pct, basis)
+           VALUES (?,?,?,?,?,?,?,?,?,?)""",
         (
             source, deal.listing.item_id, _now(), deal.estimated_value_low,
             deal.estimated_value_high, deal.landed_cost, deal.net_profit_low,
-            deal.net_profit_high, deal.discount_pct,
+            deal.net_profit_high, deal.discount_pct, deal.notes or None,
         ),
     )
 
@@ -245,3 +250,23 @@ def category_stats(conn: sqlite3.Connection) -> List[sqlite3.Row]:
                   MIN(first_seen) AS since
            FROM listings GROUP BY category ORDER BY listings DESC"""
     ).fetchall()
+
+
+def prune(conn: sqlite3.Connection, keep_days: int = 30) -> int:
+    """Delete listings not seen for `keep_days` (never ones that became deals)
+    along with their price snapshots. Keeps the database file small enough
+    to commit to the repo. Returns listings removed."""
+    from datetime import timedelta
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=keep_days)).isoformat()
+    old = """SELECT source, item_id FROM listings
+             WHERE last_seen < ? AND NOT EXISTS
+               (SELECT 1 FROM deals d WHERE d.source = listings.source AND d.item_id = listings.item_id)"""
+    conn.execute(
+        f"""DELETE FROM price_snapshots WHERE EXISTS
+            (SELECT 1 FROM ({old}) o WHERE o.source = price_snapshots.source
+             AND o.item_id = price_snapshots.item_id)""", (cutoff,))
+    cur = conn.execute(
+        """DELETE FROM listings WHERE last_seen < ? AND NOT EXISTS
+           (SELECT 1 FROM deals d WHERE d.source = listings.source AND d.item_id = listings.item_id)""",
+        (cutoff,))
+    return cur.rowcount
