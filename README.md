@@ -12,6 +12,9 @@ that clear a minimum discount threshold.
 - `core/deal_finder.py` — the main runner. Loops over enabled categories,
   pulls listings, scores them, and sends an alert for anything good.
 - `core/models.py` — shared data structures (Listing, Deal).
+- `core/valuation.py` — prices a listing from comparable listings of the same
+  model (used by `categories/watches_broad.py`, the broad brand-level search).
+- `core/export_site.py` — writes the dashboard's data file after each scan.
 - `core/db.py` — SQLite layer (`data/arbitrage.db`): every listing seen,
   price-change history, deals, and scan runs. Foundation for data-driven
   valuation. Run the tests with `python -m pytest`.

@@ -24,11 +24,13 @@ from core.models import Deal, Listing
 from core.seen_store import load_seen, save_seen
 from core.deal_store import append_deals
 from core import db
+from core.valuation import CompsIndex
 
 # Add new category module names here as you build them out
 # (must match the filename in categories/, without .py)
 ENABLED_CATEGORIES = [
     "watches",
+    "watches_broad",
     "cameras",
     # "pokemon",
     # "sports_cards",
@@ -57,6 +59,14 @@ JUNK_PHRASES = [
     "strap only",
     "band only",
     "accessory",
+    "bezel assembly",
+    "bezel insert",
+    "needs service",
+    "aftermarket",
+    "dial only",
+    "movement only",
+    "crystal only",
+    "oem part",
 ]
 
 # Condition values (from eBay's own condition field, not just title text)
@@ -84,6 +94,9 @@ JUNK_ITEM_TYPES = [
     "buckle",
     "clasp",
 ]
+
+# Most deals to include in one alert email (the rest stay on the dashboard).
+MAX_EMAIL_DEALS = 12
 
 # Skip listings from sellers with very low feedback.
 MIN_SELLER_FEEDBACK = 5
@@ -165,11 +178,15 @@ def verify_brand(client: EbayClient, category_module, listing: Listing) -> bool:
     return expected.lower() in actual.lower() or actual.lower() in expected.lower()
 
 
-def score_listing(listing: Listing, category_module, category_name: str) -> "Deal | None":
+def score_listing(listing: Listing, category_module, category_name: str,
+                  estimate=None) -> "Deal | None":
+    """`estimate` is an optional (low, high) override, used by categories
+    that value from comparable listings instead of a manual price band."""
     if is_junk_listing(listing):
         return None
 
-    estimate = category_module.estimate_value(listing)
+    if estimate is None:
+        estimate = category_module.estimate_value(listing)
     if estimate is None:
         return None
 
@@ -199,14 +216,35 @@ def score_listing(listing: Listing, category_module, category_name: str) -> "Dea
     return None
 
 
+def _collect(client, module, term):
+    """Run one search term (several pages if the category asks for it)."""
+    low_high = getattr(module, "PRICE_RANGE", (None, None))
+    pages = getattr(module, "PAGES", 1)
+    page_size = getattr(module, "PAGE_SIZE", 50)
+    found = []
+    for page in range(pages):
+        batch = client.search(
+            query=term,
+            category_id=getattr(module, "CATEGORY_ID", None),
+            min_price=low_high[0],
+            max_price=low_high[1],
+            limit=page_size,
+            offset=page * page_size,
+        )
+        found.extend(batch)
+        if len(batch) < page_size:
+            break
+    return found
+
+
 def run() -> List[Deal]:
     client = EbayClient()
     seen_ids = load_seen()
     new_deals: List[Deal] = []
-    listings_seen = 0
 
     # The database is additive: if it fails for any reason the scan still
-    # runs and alerts exactly as before.
+    # runs and alerts exactly as before (comps-based categories then simply
+    # find nothing to compare against).
     conn = None
     scan_id = None
     try:
@@ -218,60 +256,82 @@ def run() -> List[Deal]:
         print(f"Database unavailable, continuing without it: {e}")
         conn = None
 
+    # Pass 1: read every search and record everything we see. Doing this
+    # before scoring means comparable-listing valuation sees the whole
+    # market, not just the listings that happened to be searched first.
+    collected = []  # (category_name, module, listing)
     for category_name in ENABLED_CATEGORIES:
         module = importlib.import_module(f"categories.{category_name}")
         print(f"Scanning category: {category_name}")
-
         for term in module.SEARCH_TERMS:
             print(f"  Searching: {term}")
             try:
-                listings = client.search(
-                    query=term,
-                    category_id=getattr(module, "CATEGORY_ID", None),
-                )
+                listings = _collect(client, module, term)
             except Exception as e:
                 print(f"    Search failed for '{term}': {e}")
                 continue
-
             for listing in listings:
-                listings_seen += 1
+                collected.append((category_name, module, listing))
                 if conn is not None:
                     try:
                         db.record_listing(conn, listing, category_name, term)
                     except Exception as e:
                         print(f"    DB write failed for {listing.item_id}: {e}")
-
-                if listing.item_id in seen_ids:
-                    continue
-
-                deal = score_listing(listing, module, category_name)
-                if deal:
-                    if not verify_complete_item(client, listing):
-                        print(f"    Skipped (not a complete watch — accessory/part): {listing.title}")
-                        seen_ids.add(listing.item_id)
-                        continue
-                    if not verify_brand(client, module, listing):
-                        print(f"    Skipped (brand mismatch): {listing.title}")
-                        seen_ids.add(listing.item_id)
-                        continue
-                    new_deals.append(deal)
-                    seen_ids.add(listing.item_id)
-                    if conn is not None:
-                        try:
-                            db.record_deal(conn, deal)
-                        except Exception as e:
-                            print(f"    DB deal write failed for {listing.item_id}: {e}")
-
             if conn is not None:
                 conn.commit()
+
+    comps = None
+    if conn is not None:
+        try:
+            comps = CompsIndex.from_db(conn, is_valid=lambda l: not is_junk_listing(l))
+        except Exception as e:
+            print(f"Could not build comparables index: {e}")
+
+    # Pass 2: score.
+    for category_name, module, listing in collected:
+        if listing.item_id in seen_ids:
+            continue
+
+        estimate = None
+        if getattr(module, "USE_COMPS", False):
+            if comps is None:
+                continue
+            estimate = comps.estimate(listing)
+            if estimate is None:
+                continue
+
+        deal = score_listing(listing, module, category_name, estimate)
+        if not deal:
+            continue
+        if not verify_complete_item(client, listing):
+            print(f"    Skipped (not a complete watch — accessory/part): {listing.title}")
+            seen_ids.add(listing.item_id)
+            continue
+        if not verify_brand(client, module, listing):
+            print(f"    Skipped (brand mismatch): {listing.title}")
+            seen_ids.add(listing.item_id)
+            continue
+        new_deals.append(deal)
+        seen_ids.add(listing.item_id)
+        if comps is not None and getattr(module, "USE_COMPS", False):
+            deal.notes = comps.describe(listing)
+        if conn is not None:
+            try:
+                db.record_deal(conn, deal)
+            except Exception as e:
+                print(f"    DB deal write failed for {listing.item_id}: {e}")
 
     save_seen(seen_ids)
     append_deals(new_deals)
 
     if conn is not None:
         try:
-            db.finish_scan(conn, scan_id, listings_seen, len(new_deals))
+            db.finish_scan(conn, scan_id, len(collected), len(new_deals))
+            removed = db.prune(conn)
             conn.commit()
+            if removed:
+                print(f"Pruned {removed} listings not seen in 30 days.")
+            conn.execute("VACUUM")
         finally:
             conn.close()
     return new_deals
@@ -349,11 +409,19 @@ def send_email(deals: List[Deal]) -> None:
 
     to_addrs = [addr.strip() for addr in to_addr_raw.split(",") if addr.strip()]
 
+    # Broad search can surface many deals at once; email the best ones and
+    # leave the rest in the dashboard.
+    total = len(deals)
+    deals = sorted(deals, key=lambda d: d.net_profit_low, reverse=True)[:MAX_EMAIL_DEALS]
+
     plain_body = "\n\n".join(deal.summary_line() for deal in deals)
     html_body = build_email_html(deals)
 
     msg = MIMEMultipart("alternative")
-    msg["Subject"] = f"{len(deals)} new arbitrage deal(s) found"
+    msg["Subject"] = (
+        f"{total} new arbitrage deal(s) found"
+        if total == len(deals) else f"{total} new arbitrage deals, top {len(deals)} shown"
+    )
     msg["From"] = f"Arbitrage Finder <{from_addr}>"
     msg["To"] = ", ".join(to_addrs)
     msg.attach(MIMEText(plain_body, "plain"))

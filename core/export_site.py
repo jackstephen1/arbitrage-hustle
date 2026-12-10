@@ -38,7 +38,7 @@ def build_payload(conn) -> dict:
 
     rows = conn.execute(
         """SELECT d.item_id, d.found_at, d.estimated_low, d.estimated_high,
-                  d.landed_cost, d.net_profit_low, d.net_profit_high, d.discount_pct,
+                  d.landed_cost, d.net_profit_low, d.net_profit_high, d.discount_pct, d.basis,
                   l.category, l.title, l.condition, l.url, l.image_url,
                   l.seller_username, l.seller_feedback, l.last_price, l.last_shipping,
                   l.last_seen, l.first_seen
