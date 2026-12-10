@@ -14,6 +14,8 @@ that clear a minimum discount threshold.
 - `core/models.py` — shared data structures (Listing, Deal).
 - `core/valuation.py` — prices a listing from comparable listings of the same
   model (used by `categories/watches_broad.py`, the broad brand-level search).
+- `categories/watches_premium.py` — Omega, Tudor, TAG Heuer, Breitling, Grand
+  Seiko and similar ($500-$8,000) with tiered eBay fees and insured shipping.
 - `core/export_site.py` — writes the dashboard's data file after each scan.
 - `core/db.py` — SQLite layer (`data/arbitrage.db`): every listing seen,
   price-change history, deals, and scan runs. Foundation for data-driven

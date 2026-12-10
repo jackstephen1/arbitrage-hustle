@@ -64,3 +64,27 @@ def test_broad_category_flags_underpriced_listing_using_comparables(tmp_path, mo
     assert "seiko:skx009" in deals[0].notes
     conn = db.connect(str(tmp_path / "b.db"))
     assert "comparable listings" in conn.execute("SELECT basis FROM deals").fetchone()[0]
+
+
+def test_deep_dive_searches_common_models_by_name(tmp_path, monkeypatch):
+    from categories import watches_broad
+    queries = []
+
+    class DeepClient(FakeClient):
+        def search(self, query, category_id=None, **kw):
+            queries.append(query)
+            mk = lambda i, p: Listing(
+                item_id=f"{query}|{i}", title="Seiko SKX009K Pepsi Diver", price=p, currency="USD",
+                condition="Pre-owned", url="u", image_url=None, seller_username="s",
+                seller_feedback_score=300, shipping_cost=0.0,
+            )
+            return [mk(i, 400 + i) for i in range(6)]
+
+    monkeypatch.chdir(tmp_path)
+    os.makedirs("docs")
+    monkeypatch.setenv("ARBITRAGE_DB", str(tmp_path / "d.db"))
+    monkeypatch.setattr(deal_finder, "EbayClient", DeepClient)
+    monkeypatch.setattr(deal_finder, "ENABLED_CATEGORIES", ["watches_broad"])
+    monkeypatch.setattr(watches_broad, "SEARCH_TERMS", ["Seiko automatic watch"])
+    deal_finder.run()
+    assert "seiko skx009" in queries

@@ -57,3 +57,23 @@ def test_prune_removes_stale_listings_but_keeps_deals():
     ids = {r[0] for r in conn.execute("SELECT item_id FROM listings")}
     assert ids == {"olddeal", "fresh"}
     assert conn.execute("SELECT COUNT(*) FROM price_snapshots WHERE item_id='old'").fetchone()[0] == 0
+
+
+@pytest.mark.parametrize("title,key", [
+    ("Omega Seamaster Planet Ocean 2254.50.00 Automatic 42mm", "omega:2254.50"),
+    ("Omega Speedmaster 311.30.42.30.01.005 Moonwatch", "omega:311.30.42.30.01"),
+    ("Tudor Black Bay 58 79030N Navy Blue", "tudor:79030"),
+    ("Tudor Pelagos M25600TN-0001 Titanium", "tudor:25600"),
+    ("TAG Heuer Aquaracer WAY201B Quartz", "tag heuer:way201"),
+])
+def test_premium_brand_keys(title, key):
+    assert extract_model_key(title) == key
+
+
+def test_comp_count_excludes_the_listing_itself():
+    idx = CompsIndex()
+    for i in range(3):
+        idx.add(make(f"c{i}", 400))
+    me = make("me", 200)
+    idx.add(me)
+    assert idx.comp_count(me) == 3

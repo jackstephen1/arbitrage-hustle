@@ -52,6 +52,17 @@ SEARCH_TERMS: List[str] = [
     "Junghans Max Bill",
     "Glycine automatic",
     "Zodiac Sea Wolf",
+    # vintage and niche listings are where sellers misprice most
+    "vintage Citizen automatic",
+    "vintage Orient automatic",
+    "vintage Bulova Accutron",
+    "vintage Longines automatic",
+    "vintage Hamilton automatic",
+    "vintage Seiko Sportsmatic",
+    "vintage Seiko chronograph",
+    "King Seiko",
+    "Grand Seiko vintage Hi-Beat",
+    "Citizen Chronomaster",
 ]
 
 CATEGORY_ID: Optional[str] = "31387"  # Wristwatches
@@ -62,6 +73,12 @@ PAGE_SIZE = 100
 # Comparable-based estimates are noisier than hand-researched bands, so ask
 # for a bigger gap before alerting.
 MIN_DISCOUNT_PCT = 25.0
+# (comparable listings needed, discount needed). First match wins.
+MIN_DISCOUNT_BY_COMPS = [(12, 15.0), (6, 20.0)]
+
+# After the broad pass, search by name for the 25 most common models.
+DEEP_DIVE_TOP = 25
+DEEP_DIVE_MIN = 5
 
 
 def estimate_value(listing: Listing) -> Optional[Tuple[float, float]]:

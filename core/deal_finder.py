@@ -24,13 +24,14 @@ from core.models import Deal, Listing
 from core.seen_store import load_seen, save_seen
 from core.deal_store import append_deals
 from core import db
-from core.valuation import CompsIndex
+from core.valuation import CompsIndex, extract_model_key
 
 # Add new category module names here as you build them out
 # (must match the filename in categories/, without .py)
 ENABLED_CATEGORIES = [
     "watches",
     "watches_broad",
+    "watches_premium",
     "cameras",
     # "pokemon",
     # "sports_cards",
@@ -67,7 +68,28 @@ JUNK_PHRASES = [
     "movement only",
     "crystal only",
     "oem part",
+    # worn-out, untested or non-original watches are not comparable to the
+    # working, original examples we price them against
+    "non-runn",
+    "non runn",
+    "partial runner",
+    "not running",
+    "doesn't run",
+    "doesn’t run",
+    "does not run",
+    "untested",
+    "salvage",
+    "spares",
+    "needs repair",
+    "for repair",
+    "stopped working",
+    "custom",
+    "refurbished / aftermarket",
 ]
+
+# Whole-word junk: modded watches (e.g. "Seiko SKX007 Mod") are custom
+# builds, not the genuine reference.
+JUNK_WORDS = re.compile(r"\b(mod|modded|franken\w*)\b", re.IGNORECASE)
 
 # Condition values (from eBay's own condition field, not just title text)
 # that disqualify a listing regardless of price.
@@ -122,7 +144,7 @@ ACCESSORY_TITLE_END = re.compile(r"\b(bracelet|strap|band)s?\W*$", re.IGNORECASE
 
 def is_junk_listing(listing: Listing) -> bool:
     title_lower = listing.title.lower()
-    if ACCESSORY_TITLE_END.search(listing.title):
+    if ACCESSORY_TITLE_END.search(listing.title) or JUNK_WORDS.search(listing.title):
         return True
     if any(phrase in title_lower for phrase in JUNK_PHRASES):
         return True
@@ -178,8 +200,18 @@ def verify_brand(client: EbayClient, category_module, listing: Listing) -> bool:
     return expected.lower() in actual.lower() or actual.lower() in expected.lower()
 
 
+def resale_proceeds(price: float, category_module) -> float:
+    """What you keep from selling at `price`, after eBay fees and shipping
+    out. A category can supply its own `net_proceeds(price)` (e.g. tiered
+    fees and insured shipping for expensive watches)."""
+    custom = getattr(category_module, "net_proceeds", None)
+    if custom is not None:
+        return custom(price)
+    return price * (1 - RESALE_FEE_PCT) - OUTBOUND_SHIPPING_COST
+
+
 def score_listing(listing: Listing, category_module, category_name: str,
-                  estimate=None) -> "Deal | None":
+                  estimate=None, min_discount=None) -> "Deal | None":
     """`estimate` is an optional (low, high) override, used by categories
     that value from comparable listings instead of a manual price band."""
     if is_junk_listing(listing):
@@ -199,10 +231,11 @@ def score_listing(listing: Listing, category_module, category_name: str,
 
     discount_pct = (low - landed_cost) / low * 100
 
-    net_profit_low = (low * (1 - RESALE_FEE_PCT)) - landed_cost - OUTBOUND_SHIPPING_COST
-    net_profit_high = (high * (1 - RESALE_FEE_PCT)) - landed_cost - OUTBOUND_SHIPPING_COST
+    net_profit_low = resale_proceeds(low, category_module) - landed_cost
+    net_profit_high = resale_proceeds(high, category_module) - landed_cost
 
-    if discount_pct >= category_module.MIN_DISCOUNT_PCT and net_profit_low > 0:
+    threshold = category_module.MIN_DISCOUNT_PCT if min_discount is None else min_discount
+    if discount_pct >= threshold and net_profit_low > 0:
         return Deal(
             listing=listing,
             category=category_name,
@@ -260,25 +293,58 @@ def run() -> List[Deal]:
     # before scoring means comparable-listing valuation sees the whole
     # market, not just the listings that happened to be searched first.
     collected = []  # (category_name, module, listing)
+    in_pool = set()
+
+    def take(category_name, module, term, listings):
+        for listing in listings:
+            if listing.item_id in in_pool:
+                continue
+            in_pool.add(listing.item_id)
+            collected.append((category_name, module, listing))
+            if conn is not None:
+                try:
+                    db.record_listing(conn, listing, category_name, term)
+                except Exception as e:
+                    print(f"    DB write failed for {listing.item_id}: {e}")
+        if conn is not None:
+            conn.commit()
+
+    modules = {}
     for category_name in ENABLED_CATEGORIES:
         module = importlib.import_module(f"categories.{category_name}")
+        modules[category_name] = module
         print(f"Scanning category: {category_name}")
         for term in module.SEARCH_TERMS:
             print(f"  Searching: {term}")
             try:
-                listings = _collect(client, module, term)
+                take(category_name, module, term, _collect(client, module, term))
             except Exception as e:
                 print(f"    Search failed for '{term}': {e}")
+
+    # Deep dive: find the models that show up most often and search for
+    # each one by name. More listings of the same model means tighter
+    # price comparisons, which is what makes real deals stand out.
+    for category_name, module in modules.items():
+        top_n = getattr(module, "DEEP_DIVE_TOP", 0)
+        if not (getattr(module, "USE_COMPS", False) and top_n):
+            continue
+        counts = {}
+        for cat, _m, listing in collected:
+            if cat != category_name:
                 continue
-            for listing in listings:
-                collected.append((category_name, module, listing))
-                if conn is not None:
-                    try:
-                        db.record_listing(conn, listing, category_name, term)
-                    except Exception as e:
-                        print(f"    DB write failed for {listing.item_id}: {e}")
-            if conn is not None:
-                conn.commit()
+            key = extract_model_key(listing.title)
+            if key:
+                counts[key] = counts.get(key, 0) + 1
+        picks = [k for k, n in sorted(counts.items(), key=lambda kv: -kv[1])
+                 if n >= getattr(module, "DEEP_DIVE_MIN", 5)][:top_n]
+        for key in picks:
+            brand, ref = key.split(":", 1)
+            term = ref if brand == "ref" else f"{brand} {ref}"
+            print(f"  Deep dive: {term}")
+            try:
+                take(category_name, module, f"deep:{term}", _collect(client, module, term))
+            except Exception as e:
+                print(f"    Deep dive failed for '{term}': {e}")
 
     comps = None
     if conn is not None:
@@ -293,14 +359,21 @@ def run() -> List[Deal]:
             continue
 
         estimate = None
+        min_discount = None
         if getattr(module, "USE_COMPS", False):
             if comps is None:
                 continue
             estimate = comps.estimate(listing)
             if estimate is None:
                 continue
+            # More comparable listings = a more trustworthy estimate, so a
+            # smaller discount is enough to flag.
+            tiers = getattr(module, "MIN_DISCOUNT_BY_COMPS", None)
+            if tiers:
+                n = comps.comp_count(listing)
+                min_discount = next((d for need, d in tiers if n >= need), module.MIN_DISCOUNT_PCT)
 
-        deal = score_listing(listing, module, category_name, estimate)
+        deal = score_listing(listing, module, category_name, estimate, min_discount)
         if not deal:
             continue
         if not verify_complete_item(client, listing):
