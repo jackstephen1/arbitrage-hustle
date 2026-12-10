@@ -35,7 +35,17 @@ BRANDS = [
     "certina", "casio", "timex", "omega", "rado", "mido", "victorinox",
     "swiss army", "fossil", "invicta", "armitron", "sinn", "junghans", "baltic",
     "traska", "nodus", "zodiac", "glycine", "oris", "tag heuer", "movado",
+    "tudor", "breitling", "grand seiko", "zenith", "iwc", "nomos", "panerai",
+    "rolex", "cartier", "jaeger-lecoultre", "ulysse nardin", "doxa",
 ]
+
+# Brands whose reference numbers are purely numeric, so the generic
+# "letters + digits" rule can't see them. First capture group is the key.
+_BRAND_REF_PATTERNS = {
+    "omega": [r"\b(\d{3}\.\d{2}\.\d{2}\.\d{2}\.\d{2})\.\d{3}\b", r"\b(\d{3,4}\.\d{2,4})\b"],
+    "tudor": [r"\bM?(\d{5})[A-Z]{0,3}(?:-\d{4})?\b"],
+    "rolex": [r"\b(\d{5,6})[A-Z]{0,4}\b"],
+}
 
 # Movement/caliber codes that look like model numbers but are shared by
 # thousands of different watches.
@@ -77,6 +87,11 @@ def extract_model_key(title: str) -> Optional[str]:
     """Return 'brand:reference' (or just 'ref:...') for a title, or None."""
     tl = title.lower()
     brand = _brand_in(tl)
+
+    for pattern in _BRAND_REF_PATTERNS.get(brand or "", []):
+        pm = re.search(pattern, title, re.I)
+        if pm:
+            return f"{brand}:{pm.group(1).lower()}"
 
     m = _VINTAGE_SEIKO.search(tl)
     if m and (brand in (None, "seiko")):
@@ -147,6 +162,14 @@ class CompsIndex:
         p25 = comps[max(0, int(len(comps) * 0.25) - (1 if len(comps) % 4 == 0 else 0))]
         low, high = min(p25, median) * ASKING_TO_SOLD, median * ASKING_TO_SOLD
         return round(low, 2), round(high, 2)
+
+    def comp_count(self, listing: Listing) -> int:
+        """How many OTHER listings of this model (and new/used bucket) we hold."""
+        key = extract_model_key(listing.title)
+        if not key:
+            return 0
+        return len([1 for (iid, _) in self._by_key.get((key, _bucket(listing.condition)), [])
+                    if iid != listing.item_id])
 
     def describe(self, listing: Listing) -> str:
         key = extract_model_key(listing.title)
