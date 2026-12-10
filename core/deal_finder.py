@@ -22,6 +22,7 @@ from core.ebay_client import EbayClient
 from core.models import Deal, Listing
 from core.seen_store import load_seen, save_seen
 from core.deal_store import append_deals
+from core import db
 
 # Add new category module names here as you build them out
 # (must match the filename in categories/, without .py)
@@ -193,6 +194,20 @@ def run() -> List[Deal]:
     client = EbayClient()
     seen_ids = load_seen()
     new_deals: List[Deal] = []
+    listings_seen = 0
+
+    # The database is additive: if it fails for any reason the scan still
+    # runs and alerts exactly as before.
+    conn = None
+    scan_id = None
+    try:
+        conn = db.connect()
+        db.import_legacy_deals(conn)
+        scan_id = db.start_scan(conn)
+        conn.commit()
+    except Exception as e:
+        print(f"Database unavailable, continuing without it: {e}")
+        conn = None
 
     for category_name in ENABLED_CATEGORIES:
         module = importlib.import_module(f"categories.{category_name}")
@@ -210,6 +225,13 @@ def run() -> List[Deal]:
                 continue
 
             for listing in listings:
+                listings_seen += 1
+                if conn is not None:
+                    try:
+                        db.record_listing(conn, listing, category_name, term)
+                    except Exception as e:
+                        print(f"    DB write failed for {listing.item_id}: {e}")
+
                 if listing.item_id in seen_ids:
                     continue
 
@@ -225,9 +247,24 @@ def run() -> List[Deal]:
                         continue
                     new_deals.append(deal)
                     seen_ids.add(listing.item_id)
+                    if conn is not None:
+                        try:
+                            db.record_deal(conn, deal)
+                        except Exception as e:
+                            print(f"    DB deal write failed for {listing.item_id}: {e}")
+
+            if conn is not None:
+                conn.commit()
 
     save_seen(seen_ids)
     append_deals(new_deals)
+
+    if conn is not None:
+        try:
+            db.finish_scan(conn, scan_id, listings_seen, len(new_deals))
+            conn.commit()
+        finally:
+            conn.close()
     return new_deals
 
 

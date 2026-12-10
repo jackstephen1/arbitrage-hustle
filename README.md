@@ -12,6 +12,9 @@ that clear a minimum discount threshold.
 - `core/deal_finder.py` — the main runner. Loops over enabled categories,
   pulls listings, scores them, and sends an alert for anything good.
 - `core/models.py` — shared data structures (Listing, Deal).
+- `core/db.py` — SQLite layer (`data/arbitrage.db`): every listing seen,
+  price-change history, deals, and scan runs. Foundation for data-driven
+  valuation. Run the tests with `python -m pytest`.
 - `categories/` — one file per collectible type. Each defines:
   - what search terms to run
   - how to estimate "true value" for a given listing
