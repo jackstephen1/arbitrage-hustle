@@ -1,256 +1,106 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arbitrage Vault</title>
-<style>
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    background: #f3f4f6;
-    color: #111827;
-  }
-  header {
-    background: #111827;
-    color: white;
-    padding: 24px 20px;
-  }
-  header h1 { margin: 0; font-size: 22px; }
-  header p { margin: 6px 0 0; color: #9ca3af; font-size: 14px; }
-
-  .tabs {
-    display: flex;
-    gap: 8px;
-    padding: 16px 20px 0;
-    flex-wrap: wrap;
-  }
-  .tab {
-    background: white;
-    border: 1px solid #e5e7eb;
-    border-radius: 999px;
-    padding: 6px 14px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    color: #6b7280;
-  }
-  .tab.active {
-    background: #111827;
-    color: white;
-    border-color: #111827;
-  }
-
-  .grid {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 20px;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 16px;
-  }
-
-  .card {
-    background: white;
-    border: 1px solid #e5e7eb;
-    border-radius: 10px;
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-  }
-  .card img {
-    width: 100%;
-    height: 160px;
-    object-fit: cover;
-    border-radius: 6px;
-    margin-bottom: 12px;
-    background: #f3f4f6;
-  }
-  .badge {
-    display: inline-block;
-    background: #eef2ff;
-    color: #4338ca;
-    font-size: 11px;
-    font-weight: 600;
-    padding: 3px 10px;
-    border-radius: 999px;
-    text-transform: capitalize;
-    margin-bottom: 10px;
-    align-self: flex-start;
-  }
-  .title {
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 1.4;
-    margin-bottom: 6px;
-  }
-  .meta { font-size: 12px; color: #6b7280; margin-bottom: 8px; }
-  .price-row { margin: 8px 0 2px; }
-  .price { font-size: 20px; font-weight: 700; }
-  .est { font-size: 13px; color: #6b7280; margin-left: 6px; }
-  .landed { font-size: 13px; font-weight: 600; color: #111827; margin-bottom: 8px; }
-  .discount {
-    display: inline-block;
-    font-size: 12px;
-    font-weight: 600;
-    padding: 3px 10px;
-    border-radius: 6px;
-    margin-bottom: 8px;
-    align-self: flex-start;
-  }
-  .discount-profit { background: #dcfce7; color: #166534; }
-  .discount-pct { background: #f3f4f6; color: #374151; margin-left: 6px; font-weight: 500; }
-  .actions { margin-top: auto; display: flex; gap: 8px; padding-top: 8px; }
-  .btn {
-    flex: 1;
-    text-align: center;
-    padding: 8px 10px;
-    border-radius: 6px;
-    font-size: 13px;
-    font-weight: 600;
-    text-decoration: none;
-    cursor: pointer;
-    border: none;
-  }
-  .btn-view { background: #111827; color: white; }
-  .btn-sold { background: #f3f4f6; color: #6b7280; border: 1px solid #e5e7eb; }
-  .btn-sold:hover { background: #fee2e2; color: #991b1b; }
-
-  .empty {
-    text-align: center;
-    padding: 60px 20px;
-    color: #9ca3af;
-  }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arbitrage Finder</title>
+<meta name="description" content="A scanner that reads eBay four times a day and flags watches priced below what they resell for.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400;1,6..96,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<header>
-  <h1>Arbitrage Vault</h1>
-  <p>Every deal your scanner has found. Mark items sold to clear them out.</p>
+<header class="masthead">
+  <a class="wordmark" href="#deals">Arbitrage Finder</a>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" id="tab-deals" aria-controls="panel-deals" aria-selected="true">Deals</button>
+    <button role="tab" id="tab-appraise" aria-controls="panel-appraise" aria-selected="false">Appraise</button>
+    <button role="tab" id="tab-ledger" aria-controls="panel-ledger" aria-selected="false">Ledger</button>
+    <button role="tab" id="tab-market" aria-controls="panel-market" aria-selected="false">Market</button>
+  </nav>
 </header>
 
-<div class="tabs" id="tabs"></div>
-<div class="grid" id="grid"></div>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="dial-wrap"><svg id="dial" viewBox="0 0 600 600" role="img" aria-label="Chronograph dial showing live deals, average discount and best profit"></svg></div>
+  <div class="hero-copy">
+    <h1 id="hero-title">Watches priced below what they are worth.</h1>
+    <p class="lede">Four times a day the scanner reads thousands of eBay listings, subtracts tax, shipping and fees, and keeps the ones that still leave you a profit.</p>
+    <p class="scan-line" id="scan-line">Loading the latest scan&hellip;</p>
+  </div>
+</section>
 
-<script>
-const SOLD_KEY = 'arbitrage_vault_sold_ids';
+<main>
+  <section id="panel-deals" role="tabpanel" aria-labelledby="tab-deals">
+    <form class="filters" id="filters" onsubmit="return false">
+      <label>Category
+        <select id="f-category"><option value="">All</option></select>
+      </label>
+      <label>Least profit
+        <span class="money-input"><span>$</span><input id="f-profit" type="number" min="0" step="10" value="0" inputmode="numeric"></span>
+      </label>
+      <label>Order by
+        <select id="f-sort">
+          <option value="profit">Highest profit</option>
+          <option value="discount">Deepest discount</option>
+          <option value="recent">Most recent</option>
+          <option value="price">Lowest price</option>
+        </select>
+      </label>
+      <label class="check"><input id="f-live" type="checkbox" checked> Still listed</label>
+    </form>
+    <p class="count" id="deal-count" aria-live="polite"></p>
+    <ol class="entries" id="entries"></ol>
+  </section>
 
-function getSoldIds() {
-  try {
-    return new Set(JSON.parse(localStorage.getItem(SOLD_KEY) || '[]'));
-  } catch (e) {
-    return new Set();
-  }
-}
+  <section id="panel-appraise" role="tabpanel" aria-labelledby="tab-appraise" hidden>
+    <div class="two-col">
+      <form class="card" id="appraise-form" onsubmit="return false">
+        <h2>Appraise a listing</h2>
+        <p class="hint">Enter what the seller asks and what you expect to resell it for. Sales tax, eBay fees and shipping out are applied for you.</p>
+        <label>Asking price <span class="money-input"><span>$</span><input id="a-ask" type="number" min="0" step="1" inputmode="decimal" value="300"></span></label>
+        <label>Shipping to you <span class="money-input"><span>$</span><input id="a-ship" type="number" min="0" step="1" inputmode="decimal" value="10"></span></label>
+        <label>Expected resale price <span class="money-input"><span>$</span><input id="a-resale" type="number" min="0" step="1" inputmode="decimal" value="450"></span></label>
+        <label>Profit you want <span class="money-input"><span>$</span><input id="a-target" type="number" min="0" step="5" inputmode="decimal" value="60"></span></label>
+        <details>
+          <summary>Fee assumptions</summary>
+          <label>Sales tax (%) <input id="a-tax" type="number" step="0.1" value="7.5"></label>
+          <label>eBay fee (%) <input id="a-fee" type="number" step="0.1" value="15"></label>
+          <label>Shipping out ($) <input id="a-out" type="number" step="0.5" value="9.5"></label>
+        </details>
+      </form>
+      <div class="card result" id="appraise-result" aria-live="polite"></div>
+    </div>
+  </section>
 
-function markSold(id) {
-  const sold = getSoldIds();
-  sold.add(id);
-  localStorage.setItem(SOLD_KEY, JSON.stringify([...sold]));
-  render();
-}
-
-let allDeals = [];
-let activeCategory = 'all';
-
-function categories() {
-  const cats = new Set(allDeals.map(d => d.category));
-  return ['all', ...cats];
-}
-
-function renderTabs() {
-  const tabsEl = document.getElementById('tabs');
-  tabsEl.innerHTML = '';
-  categories().forEach(cat => {
-    const btn = document.createElement('div');
-    btn.className = 'tab' + (cat === activeCategory ? ' active' : '');
-    btn.textContent = cat === 'all' ? 'All' : cat;
-    btn.onclick = () => { activeCategory = cat; render(); };
-    tabsEl.appendChild(btn);
-  });
-}
-
-function render() {
-  renderTabs();
-  const sold = getSoldIds();
-  const gridEl = document.getElementById('grid');
-  gridEl.innerHTML = '';
-
-  const visible = allDeals
-    .filter(d => !sold.has(d.id))
-    .filter(d => activeCategory === 'all' || d.category === activeCategory)
-    .sort((a, b) => new Date(b.date_found) - new Date(a.date_found));
-
-  if (visible.length === 0) {
-    gridEl.innerHTML = '<div class="empty">No deals here right now.</div>';
-    return;
-  }
-
-  visible.forEach(d => {
-    const card = document.createElement('div');
-    card.className = 'card';
-
-    const img = d.image_url
-      ? `<img src="${d.image_url}" alt="">`
-      : '';
-
-    const seller = d.seller_username
-      ? `Seller: ${d.seller_username} (${d.seller_feedback_score ?? '?'} feedback)`
-      : '';
-
-    const foundDate = d.date_found
-      ? new Date(d.date_found).toLocaleDateString()
-      : '';
-
-    const condition = d.condition || 'Condition not specified';
-    const shippingCost = Number(d.shipping_cost || 0);
-    const shippingText = shippingCost > 0
-      ? `+ $${shippingCost.toLocaleString()} shipping`
-      : '+ free shipping';
-    const landedCost = Number(d.landed_cost ?? d.price);
-    const profitLow = Number(d.net_profit_low ?? 0);
-    const profitHigh = Number(d.net_profit_high ?? 0);
-
-    card.innerHTML = `
-      <span class="badge">${d.category}</span>
-      <span class="badge" style="background:#f3f4f6;color:#374151;margin-left:6px;">${condition}</span>
-      ${img}
-      <div class="title">${d.title}</div>
-      <div class="meta">${seller}${seller ? ' · ' : ''}Found ${foundDate}</div>
-      <div class="price-row">
-        <span class="price">$${Number(d.price).toLocaleString()}</span>
-        <span class="est">${shippingText}</span>
+  <section id="panel-ledger" role="tabpanel" aria-labelledby="tab-ledger" hidden>
+    <div class="ledger-totals" id="ledger-totals"></div>
+    <form class="card ledger-form" id="ledger-form" onsubmit="return false">
+      <h2>Log a flip</h2>
+      <div class="row">
+        <label class="grow">Watch <input id="l-item" required placeholder="Seiko SSK001"></label>
+        <label>Total paid <span class="money-input"><span>$</span><input id="l-paid" type="number" min="0" step="0.01" required inputmode="decimal"></span></label>
+        <label>Sold for <span class="money-input"><span>$</span><input id="l-sold" type="number" min="0" step="0.01" inputmode="decimal" placeholder="not yet"></span></label>
+        <button class="primary" id="l-add">Add to ledger</button>
       </div>
-      <div class="landed">Landed cost: $${landedCost.toLocaleString()}</div>
-      <div class="meta">Est. resale $${Number(d.estimated_value_low).toLocaleString()}–$${Number(d.estimated_value_high).toLocaleString()}</div>
-      <div>
-        <span class="discount discount-profit">Est. profit $${profitLow.toLocaleString()}–$${profitHigh.toLocaleString()} after fees</span>
-        <span class="discount discount-pct">${Math.round(d.discount_pct)}% below low value</span>
-      </div>
-      <div class="actions">
-        <a class="btn btn-view" href="${d.url}" target="_blank" rel="noopener">View listing</a>
-        <button class="btn btn-sold" data-id="${d.id}">Mark sold</button>
-      </div>
-    `;
+      <p class="hint">Total paid includes tax and shipping. Selling costs (15% fee and $9.50 shipping) are taken off the sale automatically.</p>
+    </form>
+    <div class="table-scroll"><table class="ledger" id="ledger-table"></table></div>
+    <p class="hint" id="ledger-note">Your ledger is saved in this browser only. Export it to keep a copy or move it to another device.</p>
+    <div class="ledger-actions"><button id="l-export" class="ghost">Export CSV</button></div>
+  </section>
 
-    card.querySelector('.btn-sold').addEventListener('click', () => markSold(d.id));
-    gridEl.appendChild(card);
-  });
-}
+  <section id="panel-market" role="tabpanel" aria-labelledby="tab-market" hidden>
+    <div class="two-col">
+      <div class="card"><h2>Listings read per scan</h2><div id="chart-scans" class="chart"></div></div>
+      <div class="card"><h2>What the scanner has seen</h2><div id="chart-cats" class="chart"></div></div>
+    </div>
+  </section>
+</main>
 
-fetch('./deals_log.json')
-  .then(res => res.json())
-  .then(data => {
-    allDeals = data;
-    render();
-  })
-  .catch(() => {
-    document.getElementById('grid').innerHTML =
-      '<div class="empty">Could not load deals_log.json yet — it will appear here after the scanner finds its first deal.</div>';
-  });
-</script>
-
+<footer class="foot">
+  <p>Estimates come from price bands and recent comparable listings, not guaranteed resale prices. Check condition, movement and seller before you buy.</p>
+</footer>
+<script src="app.js"></script>
 </body>
 </html>

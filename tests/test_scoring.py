@@ -35,3 +35,9 @@ def test_junk_phrases_and_conditions_rejected():
 def test_traska_meteorite_matches_before_venturer():
     assert watches.estimate_value(make("Traska Venturer GMT Dark Meteorite", 900)) == (1000, 1300)
     assert watches.estimate_value(make("Traska Venturer GMT Blue", 500)) == (650, 750)
+
+
+def test_accessory_titles_are_junk_but_watch_on_bracelet_is_not():
+    assert is_junk_listing(make("Bulova Lunar Pilot Bracelet", 75))
+    assert is_junk_listing(make("Seiko 5 Replacement Strap", 20))
+    assert not is_junk_listing(make("Seiko 5 SKX007 Automatic Diver on Bracelet Watch", 150))

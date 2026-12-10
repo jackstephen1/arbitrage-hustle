@@ -13,6 +13,7 @@ Run on a schedule: see .github/workflows/run.yml
 
 import importlib
 import os
+import re
 import smtplib
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
@@ -100,8 +101,16 @@ SALES_TAX_PCT = 0.075
 OUTBOUND_SHIPPING_COST = 9.50
 
 
+# A title that ENDS in "bracelet", "strap" or "band" is an accessory, not a
+# watch (e.g. "Bulova Lunar Pilot Bracelet" was flagged as a $255 deal).
+# Titles like "Seiko 5 Automatic on Bracelet Watch" don't end that way.
+ACCESSORY_TITLE_END = re.compile(r"\b(bracelet|strap|band)s?\W*$", re.IGNORECASE)
+
+
 def is_junk_listing(listing: Listing) -> bool:
     title_lower = listing.title.lower()
+    if ACCESSORY_TITLE_END.search(listing.title):
+        return True
     if any(phrase in title_lower for phrase in JUNK_PHRASES):
         return True
     if listing.condition:
