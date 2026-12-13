@@ -149,7 +149,16 @@ class EbayClient:
         return listings
 
     def _fetch_item_detail(self, item_id: str) -> dict:
-        """Fetch the full item record (not the lightweight search version)."""
+        """Fetch the full item record (not the lightweight search version).
+        Cached per run: verifying one deal needs several fields from it."""
+        cache = self.__dict__.setdefault("_detail_cache", {})
+        if item_id in cache:
+            return cache[item_id]
+        data = self._fetch_item_detail_uncached(item_id)
+        cache[item_id] = data
+        return data
+
+    def _fetch_item_detail_uncached(self, item_id: str) -> dict:
         token = self._get_token()
         encoded_id = quote(item_id, safe="")
         url = f"{self.search_url.rsplit('/item_summary', 1)[0]}/item/{encoded_id}"
@@ -206,6 +215,16 @@ class EbayClient:
             category_path = " > ".join(names)
 
         return brand, item_type, category_path
+
+    def get_item_description(self, item_id: str) -> str:
+        """The seller's description text (HTML allowed), or "" if unavailable."""
+        try:
+            data = self._fetch_item_detail(item_id)
+        except Exception:
+            return ""
+        return " ".join(
+            str(data.get(k) or "") for k in ("shortDescription", "description")
+        )
 
     def get_item_brand(self, item_id: str) -> str:
         """Backwards-compatible wrapper — returns just the brand."""

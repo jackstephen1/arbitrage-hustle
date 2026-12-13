@@ -162,3 +162,4 @@ table.ledger { width: 100%; border-collapse: collapse; font-variant-numeric: tab
   .ledger-totals div:nth-child(-n+2) { border-bottom: 1px solid var(--rule); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.flags { color: var(--rust); margin-bottom: 4px; }

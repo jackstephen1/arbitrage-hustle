@@ -64,3 +64,54 @@ def test_broad_category_flags_underpriced_listing_using_comparables(tmp_path, mo
     assert "seiko:skx009" in deals[0].notes
     conn = db.connect(str(tmp_path / "b.db"))
     assert "comparable listings" in conn.execute("SELECT basis FROM deals").fetchone()[0]
+
+
+def test_deep_dive_searches_common_models_by_name(tmp_path, monkeypatch):
+    from categories import watches_broad
+    queries = []
+
+    class DeepClient(FakeClient):
+        def search(self, query, category_id=None, **kw):
+            queries.append(query)
+            mk = lambda i, p: Listing(
+                item_id=f"{query}|{i}", title="Seiko SKX009K Pepsi Diver", price=p, currency="USD",
+                condition="Pre-owned", url="u", image_url=None, seller_username="s",
+                seller_feedback_score=300, shipping_cost=0.0,
+            )
+            return [mk(i, 400 + i) for i in range(6)]
+
+    monkeypatch.chdir(tmp_path)
+    os.makedirs("docs")
+    monkeypatch.setenv("ARBITRAGE_DB", str(tmp_path / "d.db"))
+    monkeypatch.setattr(deal_finder, "EbayClient", DeepClient)
+    monkeypatch.setattr(deal_finder, "ENABLED_CATEGORIES", ["watches_broad"])
+    monkeypatch.setattr(watches_broad, "SEARCH_TERMS", ["Seiko automatic watch"])
+    deal_finder.run()
+    assert "seiko skx009" in queries
+
+
+def test_description_defect_skips_deal_but_soft_flag_is_kept(tmp_path, monkeypatch):
+    descriptions = {"v1|1|0": "Case is rusted, no strap.", "v1|2|0": "Light scratches, sold as is."}
+
+    class DescClient(FakeClient):
+        def search(self, query, category_id=None, **kw):
+            if query != "Seiko SKX007":
+                return []
+            mk = lambda i: Listing(
+                item_id=f"v1|{i}|0", title="Seiko SKX007 Diver", price=140, currency="USD",
+                condition="Pre-owned", url="u", image_url=None, seller_username="s",
+                seller_feedback_score=300, shipping_cost=10.0,
+            )
+            return [mk(1), mk(2)]
+
+        def get_item_description(self, item_id):
+            return descriptions[item_id]
+
+    monkeypatch.chdir(tmp_path)
+    os.makedirs("docs")
+    monkeypatch.setenv("ARBITRAGE_DB", str(tmp_path / "c.db"))
+    monkeypatch.setattr(deal_finder, "EbayClient", DescClient)
+    monkeypatch.setattr(deal_finder, "ENABLED_CATEGORIES", ["watches"])
+    deals = deal_finder.run()
+    assert [d.listing.item_id for d in deals] == ["v1|2|0"]
+    assert "scratches" in deals[0].flags

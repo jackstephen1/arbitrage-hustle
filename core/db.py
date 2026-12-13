@@ -102,10 +102,11 @@ def connect(path: Optional[str] = None) -> sqlite3.Connection:
     conn.execute("PRAGMA foreign_keys = ON")
     conn.executescript(SCHEMA)
     # Lightweight migration: older databases predate the `basis` column.
-    try:
-        conn.execute("ALTER TABLE deals ADD COLUMN basis TEXT")
-    except sqlite3.OperationalError:
-        pass  # column already exists
+    for column in ("basis", "flags"):
+        try:
+            conn.execute(f"ALTER TABLE deals ADD COLUMN {column} TEXT")
+        except sqlite3.OperationalError:
+            pass  # column already exists
     return conn
 
 
@@ -188,12 +189,12 @@ def record_deal(conn: sqlite3.Connection, deal: Deal, source: str = "ebay") -> N
     conn.execute(
         """INSERT OR IGNORE INTO deals
            (source, item_id, found_at, estimated_low, estimated_high, landed_cost,
-            net_profit_low, net_profit_high, discount_pct, basis)
-           VALUES (?,?,?,?,?,?,?,?,?,?)""",
+            net_profit_low, net_profit_high, discount_pct, basis, flags)
+           VALUES (?,?,?,?,?,?,?,?,?,?,?)""",
         (
             source, deal.listing.item_id, _now(), deal.estimated_value_low,
             deal.estimated_value_high, deal.landed_cost, deal.net_profit_low,
-            deal.net_profit_high, deal.discount_pct, deal.notes or None,
+            deal.net_profit_high, deal.discount_pct, deal.notes or None, deal.flags or None,
         ),
     )
 
