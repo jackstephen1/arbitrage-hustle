@@ -1,24 +1,5 @@
 [
   {
-    "id": "v1|227534247094|0",
-    "category": "cameras",
-    "title": "Minolta X-700 35mm Film SLR Manual Focus Camera Body (Untested \u2013 Powers on)",
-    "condition": "Used",
-    "price": 38.05,
-    "shipping_cost": 0.0,
-    "landed_cost": 40.903749999999995,
-    "estimated_value_low": 100,
-    "estimated_value_high": 200,
-    "net_profit_low": 34.596250000000005,
-    "net_profit_high": 119.59625,
-    "discount_pct": 59.096250000000005,
-    "url": "https://www.ebay.com/itm/227534247094?_skw=Minolta+X-700&hash=item34fa1914b6:g:lc0AAeSwGUVqspOU",
-    "image_url": "https://i.ebayimg.com/images/g/lc0AAeSwGUVqspOU/s-l225.jpg",
-    "seller_username": "okostephan",
-    "seller_feedback_score": 5065,
-    "date_found": "2026-09-22T17:34:19.949306+00:00"
-  },
-  {
     "id": "v1|800700933892|0",
     "category": "watches",
     "title": "Seiko 5 Sports 42.5mm Men's 24-Jewel Water-Resistant Automatic Watch SRPD93",
@@ -9498,5 +9479,24 @@
     "seller_username": "ninjawatchjapan",
     "seller_feedback_score": 50,
     "date_found": "2026-12-13T05:08:48.249021+00:00"
+  },
+  {
+    "id": "v1|900134116103|0",
+    "category": "watches_broad",
+    "title": "Vintage 1972 KING SEIKO 5626-7111 Hi-Beat 56KS Silver Automatic Men's Watch Runs",
+    "condition": "Pre-owned - Fair",
+    "price": 265.99,
+    "shipping_cost": 60.0,
+    "landed_cost": 350.43925,
+    "estimated_value_low": 467.9,
+    "estimated_value_high": 562.41,
+    "net_profit_low": 37.77574999999996,
+    "net_profit_high": 118.10924999999992,
+    "discount_pct": 25.103814917717454,
+    "url": "https://www.ebay.com/itm/900134116103?_skw=King+Seiko&hash=itemd1942c9b07:g:rUYAAeSwR7drDVmX",
+    "image_url": "https://i.ebayimg.com/images/g/rUYAAeSwR7drDVmX/s-l225.jpg",
+    "seller_username": "hama-japan-store",
+    "seller_feedback_score": 1451,
+    "date_found": "2026-12-13T06:44:52.727664+00:00"
   }
 ]
