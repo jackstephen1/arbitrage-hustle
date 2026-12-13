@@ -202,8 +202,20 @@ def expected_brand_for(listing: Listing) -> Optional[str]:
     return None
 
 
+# The "jet star" band below is for the MODERN quartz reissue. Vintage 1960s-70s
+# Jet Stars (automatic, 17 jewels, gold-tone) sell for far less, and are
+# usually worn or missing straps, so pricing them off the modern band made
+# them look like huge bargains. Don't price them at all.
+_VINTAGE_MARKERS = ("vintage", "vtg", "17j", "17 j", "17 jewel", "gold tone", "gold-tone",
+                    "1960", "1961", "1962", "1963", "1964", "1965", "1966", "1967", "1968", "1969",
+                    "1970", "1971", "1972", "1973", "1974", "1975", "1976", "1977", "1978", "1979",
+                    "day date", "day-date")
+
+
 def estimate_value(listing: Listing) -> Optional[Tuple[float, float]]:
     title_lower = listing.title.lower()
+    if "jet star" in title_lower and any(m in title_lower for m in _VINTAGE_MARKERS):
+        return None
     for keyword, band in PRICE_BANDS.items():
         if keyword in title_lower:
             return band

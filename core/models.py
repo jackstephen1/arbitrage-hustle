@@ -33,6 +33,7 @@ class Deal:
     net_profit_low: float  # profit if resold at estimated_value_low, after resale fees
     net_profit_high: float  # profit if resold at estimated_value_high, after resale fees
     notes: str = ""
+    flags: str = ""  # things to check before buying, e.g. "scratches; sold as is"
 
     def summary_line(self) -> str:
         condition = self.listing.condition or "condition not specified"
@@ -60,6 +61,10 @@ class Deal:
             if self.listing.seller_username else ""
         )
         condition_text = self.listing.condition or "Condition not specified"
+        flags_html = (
+            f'<div style="font-size:14px;color:#b45309;margin-bottom:8px;">'
+            f'Check before buying: {self.flags}</div>' if self.flags else ""
+        )
         shipping_text = (
             f"+ ${self.listing.shipping_cost:,.0f} shipping"
             if self.listing.shipping_cost > 0 else "Free shipping"
@@ -95,6 +100,7 @@ class Deal:
                   {shipping_text} · landed ${self.landed_cost:,.0f}
                 </span>
               </div>
+              {flags_html}
               <div style="font-size:14px;color:#6b7280;margin-bottom:8px;">
                 Est. resale ${self.estimated_value_low:,.0f}–${self.estimated_value_high:,.0f}
               </div>

@@ -173,6 +173,7 @@
       return '<li class="entry' + (d.live ? "" : " ended") + '">' +
         '<div class="photo">' + img + '<span class="rank" aria-hidden="true"></span></div>' +
         '<div><h3>' + esc(d.title) + (d.live ? "" : '<span class="state">no longer listed</span>') + (d.discount_pct > 60 ? '<span class="state">unusually cheap, confirm it is a complete watch</span>' : "") + "</h3>" +
+        (d.flags ? '<p class="meta flags">Check before buying: ' + esc(d.flags) + ".</p>" : "") +
         '<p class="meta">' + esc(d.condition || "Condition not stated") + (d.seller_username ? " &middot; " + esc(d.seller_username) + " (" + (d.seller_feedback || 0).toLocaleString("en-US") + ")" : "") + "</p>" +
         '<p class="cost"><b>' + money(d.last_price) + "</b> <span>+ " + money(d.last_shipping) + " shipping, " + money(d.landed_cost) + " with tax. Resells for " + money(d.estimated_low) + " to " + money(d.estimated_high) + ".</span></p>" +
         basisLine(d) + "</div>" +

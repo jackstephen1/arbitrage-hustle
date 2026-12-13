@@ -24,6 +24,7 @@ from core.models import Deal, Listing
 from core.seen_store import load_seen, save_seen
 from core.deal_store import append_deals
 from core import db
+from core import condition as condition_check
 from core.valuation import CompsIndex, extract_model_key
 
 # Add new category module names here as you build them out
@@ -32,7 +33,7 @@ ENABLED_CATEGORIES = [
     "watches",
     "watches_broad",
     "watches_premium",
-    "cameras",
+    # "cameras",  # switched off: the project is watches only for now
     # "pokemon",
     # "sports_cards",
     # "vintage",
@@ -145,6 +146,8 @@ ACCESSORY_TITLE_END = re.compile(r"\b(bracelet|strap|band)s?\W*$", re.IGNORECASE
 def is_junk_listing(listing: Listing) -> bool:
     title_lower = listing.title.lower()
     if ACCESSORY_TITLE_END.search(listing.title) or JUNK_WORDS.search(listing.title):
+        return True
+    if condition_check.hard_defects(listing.title):
         return True
     if any(phrase in title_lower for phrase in JUNK_PHRASES):
         return True
@@ -384,6 +387,15 @@ def run() -> List[Deal]:
             print(f"    Skipped (brand mismatch): {listing.title}")
             seen_ids.add(listing.item_id)
             continue
+        # Read the seller's description for defects the title doesn't mention.
+        get_desc = getattr(client, "get_item_description", None)
+        description = get_desc(listing.item_id) if get_desc else ""
+        hard, soft = condition_check.scan(f"{listing.title}. {description}")
+        if hard:
+            print(f"    Skipped ({', '.join(hard)}): {listing.title}")
+            seen_ids.add(listing.item_id)
+            continue
+        deal.flags = "; ".join(soft)
         new_deals.append(deal)
         seen_ids.add(listing.item_id)
         if comps is not None and getattr(module, "USE_COMPS", False):

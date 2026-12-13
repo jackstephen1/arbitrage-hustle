@@ -12,7 +12,9 @@ import os
 from datetime import datetime, timedelta, timezone
 
 from core import db
-from core.deal_finder import ACCESSORY_TITLE_END
+from categories import watches as watches_bands
+from core.deal_finder import is_junk_listing
+from core.models import Listing
 
 OUT_PATH = "docs/data/site.json"
 MAX_DEALS = 300
@@ -38,19 +40,28 @@ def build_payload(conn) -> dict:
 
     rows = conn.execute(
         """SELECT d.item_id, d.found_at, d.estimated_low, d.estimated_high,
-                  d.landed_cost, d.net_profit_low, d.net_profit_high, d.discount_pct, d.basis,
+                  d.landed_cost, d.net_profit_low, d.net_profit_high, d.discount_pct, d.basis, d.flags,
                   l.category, l.title, l.condition, l.url, l.image_url,
                   l.seller_username, l.seller_feedback, l.last_price, l.last_shipping,
                   l.last_seen, l.first_seen
            FROM deals d JOIN listings l ON l.source = d.source AND l.item_id = d.item_id
+           WHERE l.category LIKE 'watches%'
            ORDER BY d.found_at DESC LIMIT ?""",
         (MAX_DEALS,),
     ).fetchall()
 
     deals = []
     for r in rows:
-        if ACCESSORY_TITLE_END.search(r["title"]):
-            continue  # accessories flagged before the filter existed
+        # Re-check old deals against today's rules, so deals found before a
+        # filter existed (accessories, rusted watches, vintage Jet Stars
+        # priced off the modern band) disappear from the site.
+        as_listing = Listing(r["item_id"], r["title"], r["last_price"], "USD", r["condition"],
+                             r["url"] or "", None, r["seller_username"],
+                             r["seller_feedback"] or 0, r["last_shipping"])
+        if is_junk_listing(as_listing):
+            continue
+        if r["category"] == "watches" and watches_bands.estimate_value(as_listing) is None:
+            continue
         deal = dict(r)
         deal["live"] = bool(live_cutoff and r["last_seen"] >= live_cutoff)
         deals.append(deal)
@@ -66,13 +77,14 @@ def build_payload(conn) -> dict:
 
     totals = conn.execute(
         """SELECT (SELECT COUNT(*) FROM listings) AS listings,
-                  (SELECT COUNT(*) FROM deals) AS deals,
+                  (SELECT COUNT(*) FROM deals d JOIN listings l ON l.item_id = d.item_id
+                    WHERE l.category LIKE 'watches%') AS deals,
                   (SELECT COUNT(*) FROM scans WHERE finished_at IS NOT NULL) AS scans,
                   (SELECT ROUND(AVG(discount_pct), 1) FROM deals) AS avg_discount,
                   (SELECT ROUND(MAX(net_profit_low), 0) FROM deals) AS best_profit"""
     ).fetchone()
 
-    categories = [dict(r) for r in db.category_stats(conn)]
+    categories = [dict(r) for r in db.category_stats(conn) if r["category"].startswith("watches")]
 
     return {
         "generated_at": datetime.now(timezone.utc).isoformat(),
