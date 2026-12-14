@@ -37,6 +37,7 @@ SOFT = [
      r"|\baftermarket\b|\brelumed\b|\bre-?painted\b|\bre-?dial(?:ed)?\b", False),
     ("polished", r"\bover[\s-]?polished\b|\bheavily\s+polished\b", False),
     ("damage", r"\bdamage(?:d)?\b", True),
+    ("plated, not solid metal", r"\b(?:gold|silver|rose\s+gold)[\s-]*plated\b|\bplaqu[eé]\b|\brolled\s+gold\b|\bgold\s+filled\b", False),
     ("keeps poor time", r"\bruns?\s+(?:fast|slow)\b|\b(?:gains|loses)\s+time\b|\bstopp(?:ed|s)\b", False),
 ]
 

@@ -90,7 +90,11 @@ JUNK_PHRASES = [
 
 # Whole-word junk: modded watches (e.g. "Seiko SKX007 Mod") are custom
 # builds, not the genuine reference.
-JUNK_WORDS = re.compile(r"\b(mod|modded|franken\w*)\b", re.IGNORECASE)
+JUNK_WORDS = re.compile(
+    r"\b(mod|modded|franken\w*|replacement|links|case\s*/\s*caseback|caseback\s+(?:only|spare|sp\w*)|"
+    r"watch\s+parts?|parts\s+only|spring\s+bars?|gaskets?)\b",
+    re.IGNORECASE,
+)
 
 # Condition values (from eBay's own condition field, not just title text)
 # that disqualify a listing regardless of price.
@@ -110,6 +114,13 @@ JUNK_CONDITIONS = [
 # eBay's specific "Type" item-specific field (e.g. "Wristwatch" vs
 # "Band"/"Bracelet"), which is precise and doesn't have this problem.
 JUNK_ITEM_TYPES = [
+    "link",
+    "movement",
+    "crystal",
+    "gasket",
+    "spare",
+    "part",
+    "crown",
     "band",
     "bracelet",
     "strap",
@@ -120,6 +131,12 @@ JUNK_ITEM_TYPES = [
 
 # Most deals to include in one alert email (the rest stay on the dashboard).
 MAX_EMAIL_DEALS = 12
+
+# A discount this large is far more often a mismatch (a part, a different
+# variant, a bad comparison) than a bargain. Such deals stay on the dashboard,
+# badged "unusually cheap", but are kept out of the email so they don't
+# crowd out realistic ones.
+EMAIL_MAX_DISCOUNT_PCT = 60.0
 
 # Skip listings from sellers with very low feedback.
 MIN_SELLER_FEEDBACK = 5
@@ -496,8 +513,12 @@ def send_email(deals: List[Deal]) -> None:
 
     # Broad search can surface many deals at once; email the best ones and
     # leave the rest in the dashboard.
+    realistic = [d for d in deals if d.discount_pct <= EMAIL_MAX_DISCOUNT_PCT]
+    if not realistic:
+        return  # only suspiciously cheap listings this run: dashboard only
+    deals = sorted(realistic, key=lambda d: d.net_profit_low, reverse=True)
     total = len(deals)
-    deals = sorted(deals, key=lambda d: d.net_profit_low, reverse=True)[:MAX_EMAIL_DEALS]
+    deals = deals[:MAX_EMAIL_DEALS]
 
     plain_body = "\n\n".join(deal.summary_line() for deal in deals)
     html_body = build_email_html(deals)

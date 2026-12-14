@@ -67,6 +67,8 @@ def _brand_in(title_lower: str) -> Optional[str]:
 
 def _normalise_ref(tok: str) -> Optional[str]:
     t = tok.upper()
+    if re.match(r"^\d+(\.\d+)?X\d+(\.\d+)?(MM)?$", t):  # 23x30, 40x47mm: sizes, not models
+        return None
     # Tissot style T137.407.11.041.00 / T1374071135101: first seven characters
     flat = t.replace(".", "")
     if re.match(r"^T\d{6,}", flat):
