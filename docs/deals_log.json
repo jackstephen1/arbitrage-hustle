@@ -1,24 +1,5 @@
 [
   {
-    "id": "v1|377477087642|0",
-    "category": "watches",
-    "title": "Vintage Seiko 6309-7290 Slim Turtle Black Bezel | Non-Runner | Head Only",
-    "condition": "Pre-owned - Fair",
-    "price": 100.82,
-    "shipping_cost": 0.0,
-    "landed_cost": 108.38149999999999,
-    "estimated_value_low": 250,
-    "estimated_value_high": 500,
-    "net_profit_low": 94.61850000000001,
-    "net_profit_high": 307.11850000000004,
-    "discount_pct": 56.647400000000005,
-    "url": "https://www.ebay.com/itm/377477087642?_skw=Seiko+6309+Turtle&hash=item57e363419a:g:SKMAAeSww-Fqnc~b",
-    "image_url": "https://i.ebayimg.com/images/g/SKMAAeSww-Fqnc~b/s-l225.jpg",
-    "seller_username": "secondhand-quality",
-    "seller_feedback_score": 159,
-    "date_found": "2026-10-07T00:14:12.706565+00:00"
-  },
-  {
     "id": "v1|377410955186|0",
     "category": "watches",
     "title": "Vintage Seiko 6309-7290 Slim Turtle Partial Runner | Nov 1987",
@@ -9498,5 +9479,24 @@
     "seller_username": "tokyotreasuremarket",
     "seller_feedback_score": 649,
     "date_found": "2026-12-15T13:10:13.333899+00:00"
+  },
+  {
+    "id": "v1|157523815593|0",
+    "category": "watches_broad",
+    "title": "Tissot T-Sport Men's Black Watch - T116.617.36.052.02",
+    "condition": "New with box and papers",
+    "price": 210.94,
+    "shipping_cost": 0.0,
+    "landed_cost": 226.76049999999998,
+    "estimated_value_low": 315.0,
+    "estimated_value_high": 332.1,
+    "net_profit_low": 31.48950000000002,
+    "net_profit_high": 46.024500000000046,
+    "discount_pct": 28.01253968253969,
+    "url": "https://www.ebay.com/itm/157523815593?_skw=Tissot+automatic&hash=item24ad26aca9:g:sF4AAeSwKChrGwqu&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7mGwAB5ggDZLwKyGZc9lpGjAOWYBfwebExCfCJdc%2FHaF9ctebWiYO0TGVHkre%2Ftqx2nF9%2FLuTJ6UDKzAiR%2BmobZ1K%2Fhayt668lwTwXOWq%2FZFEplMNCVOx3pL0oXPkVJrSyau2XPrtdqkCAoYeVb%2Fv2pG9XRsO2kPr0qPYZqvXQ30R%2BMG7gh2bvZWr%2Butbzi%2BtEs5r9pU2tv3Wl4bmqIFvuIAd66DhHd2TYKS4y89QwHJ%2FxmyFwoKAUIRXMOtiig6Sxs3YyOSsGY6NV37Vkd%2BE5HAH9FS3qk1S9RbO2XasO35w%3D%3D",
+    "image_url": "https://i.ebayimg.com/images/g/sF4AAeSwKChrGwqu/s-l225.jpg",
+    "seller_username": "jomashop",
+    "seller_feedback_score": 209848,
+    "date_found": "2026-12-15T15:12:52.403698+00:00"
   }
 ]
