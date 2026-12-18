@@ -1,24 +1,5 @@
 [
   {
-    "id": "v1|287642499070|0",
-    "category": "watches",
-    "title": "Serviced Vintage 1971 JAPAN SEIKO LORD MATIC WEEKDATER 5606-5000 23J Automatic",
-    "condition": "Pre-owned - Excellent",
-    "price": 139.99,
-    "shipping_cost": 0.0,
-    "landed_cost": 150.48925,
-    "estimated_value_low": 200,
-    "estimated_value_high": 450,
-    "net_profit_low": 10.010750000000002,
-    "net_profit_high": 222.51075,
-    "discount_pct": 24.755375,
-    "url": "https://www.ebay.com/itm/287642499070?_skw=Seiko+Lord+Matic&hash=item42f8d437fe:g:0AAAAeSwxaVqzDYW",
-    "image_url": "https://i.ebayimg.com/images/g/0AAAAeSwxaVqzDYW/s-l225.jpg",
-    "seller_username": "schellenberg1987",
-    "seller_feedback_score": 163,
-    "date_found": "2026-10-18T11:59:00.516670+00:00"
-  },
-  {
     "id": "v1|800807794899|0",
     "category": "watches",
     "title": "SEIKO 4006-6050 Automatic Watch Vintage Mens Bell-Matic White Dial 17 Jewels",
@@ -9498,5 +9479,24 @@
     "seller_username": "toddspawnshop",
     "seller_feedback_score": 2229,
     "date_found": "2026-12-18T13:44:57.697424+00:00"
+  },
+  {
+    "id": "v1|960327044172|0",
+    "category": "watches_broad",
+    "title": "King Seiko 5626-7000 Hi-Beat Silver Day Date Vintage Automatic JDM",
+    "condition": "Pre-owned - Fair",
+    "price": 279.99,
+    "shipping_cost": 0.0,
+    "landed_cost": 300.98924999999997,
+    "estimated_value_low": 409.79,
+    "estimated_value_high": 512.41,
+    "net_profit_low": 37.832250000000045,
+    "net_profit_high": 125.05924999999996,
+    "discount_pct": 26.55036726128018,
+    "url": "https://www.ebay.com/itm/960327044172?_skw=Seiko+automatic+watch&hash=itemdf97f3cc4c:g:ESQAAeSwkGRrJUkf",
+    "image_url": "https://i.ebayimg.com/images/g/ESQAAeSwkGRrJUkf/s-l225.jpg",
+    "seller_username": "ilovewatchjapan",
+    "seller_feedback_score": 15,
+    "date_found": "2026-12-18T18:02:42.645945+00:00"
   }
 ]
