@@ -1,24 +1,5 @@
 [
   {
-    "id": "v1|198774575318|0",
-    "category": "watches",
-    "title": "LONGINES Conquest 26229243 4018 Conquest Quartz Men's Watch 35mm White Dial",
-    "condition": "Pre-owned - Good",
-    "price": 289.0,
-    "shipping_cost": 0.0,
-    "landed_cost": 310.675,
-    "estimated_value_low": 450,
-    "estimated_value_high": 700,
-    "net_profit_low": 62.32499999999999,
-    "net_profit_high": 274.825,
-    "discount_pct": 30.961111111111105,
-    "url": "https://www.ebay.com/itm/198774575318?_skw=Longines+Conquest&hash=item2e47e350d6:g:hRgAAeSwhENq7H3T",
-    "image_url": "https://i.ebayimg.com/images/g/hRgAAeSwhENq7H3T/s-l225.jpg",
-    "seller_username": "timebridge",
-    "seller_feedback_score": 386,
-    "date_found": "2026-11-05T20:30:45.285829+00:00"
-  },
-  {
     "id": "v1|128174884598|0",
     "category": "watches",
     "title": "Bulova Lunar Pilot 45mm Silver-Tone Stainless used needs battery no box",
@@ -9498,5 +9479,24 @@
     "seller_username": "brmop_0",
     "seller_feedback_score": 145,
     "date_found": "2026-12-23T19:32:27.739569+00:00"
+  },
+  {
+    "id": "v1|287814103298|0",
+    "category": "watches_broad",
+    "title": "Tissot Seastar 1000 Powermatic 80 40mm Black PVD T120.807.33.051.00 New in Box",
+    "condition": "Pre-owned - Excellent",
+    "price": 417.5,
+    "shipping_cost": 6.33,
+    "landed_cost": 455.61724999999996,
+    "estimated_value_low": 607.68,
+    "estimated_value_high": 776.71,
+    "net_profit_low": 51.41074999999995,
+    "net_profit_high": 195.08625,
+    "discount_pct": 25.023490982095844,
+    "url": "https://www.ebay.com/itm/287814103298?_skw=Tissot+automatic&hash=item43030eb102:g:xDcAAeSwU~ZrLDUF",
+    "image_url": "https://i.ebayimg.com/images/g/xDcAAeSwU~ZrLDUF/s-l225.jpg",
+    "seller_username": "gmg9m_22",
+    "seller_feedback_score": 29,
+    "date_found": "2026-12-23T21:49:50.228284+00:00"
   }
 ]
