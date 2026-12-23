@@ -1,24 +1,5 @@
 [
   {
-    "id": "v1|940065405168|0",
-    "category": "watches",
-    "title": "Citizen Tsuyosa Collection Men's Teal Dial Automatic Watch NJ0151-53X",
-    "condition": "Pre-owned - Fair",
-    "price": 149.0,
-    "shipping_cost": 8.0,
-    "landed_cost": 168.775,
-    "estimated_value_low": 220,
-    "estimated_value_high": 320,
-    "net_profit_low": 8.724999999999994,
-    "net_profit_high": 93.725,
-    "discount_pct": 23.284090909090907,
-    "url": "https://www.ebay.com/itm/940065405168?_skw=Citizen+Tsuyosa&hash=itemdae043b8f0:g:rq4AAeSwcJNq61ik",
-    "image_url": "https://i.ebayimg.com/images/g/rq4AAeSwcJNq61ik/s-l225.jpg",
-    "seller_username": "iaclearance",
-    "seller_feedback_score": 1986,
-    "date_found": "2026-11-04T20:20:09.364161+00:00"
-  },
-  {
     "id": "v1|307266401555|0",
     "category": "cameras",
     "title": "Vintage Minolta X-700 35mm Film SLR Camera MPS Body Only - Black *Tested Read*",
@@ -9498,5 +9479,24 @@
     "seller_username": "riversideguitarworksjapan",
     "seller_feedback_score": 17795,
     "date_found": "2026-12-22T21:50:18.662898+00:00"
+  },
+  {
+    "id": "v1|227394843354|0",
+    "category": "watches",
+    "title": "SRPD93 Store Display Model",
+    "condition": "New with imperfections",
+    "price": 140.0,
+    "shipping_cost": 0.0,
+    "landed_cost": 150.5,
+    "estimated_value_low": 250,
+    "estimated_value_high": 350,
+    "net_profit_low": 52.5,
+    "net_profit_high": 137.5,
+    "discount_pct": 39.800000000000004,
+    "url": "https://www.ebay.com/itm/227394843354?_skw=Seiko+5+Sports+SRPD&hash=item34f1c9f2da:g:hHwAAeSwyuNrAMXQ",
+    "image_url": "https://i.ebayimg.com/images/g/hHwAAeSwyuNrAMXQ/s-l225.jpg",
+    "seller_username": "eliadamsjewelers",
+    "seller_feedback_score": 1615,
+    "date_found": "2026-12-23T00:55:29.857003+00:00"
   }
 ]
