@@ -1,24 +1,5 @@
 [
   {
-    "id": "v1|307267953226|0",
-    "category": "watches",
-    "title": "SEIKO Lord Matic 5606-7000 Automatic Men's Watch, Working Condition",
-    "condition": "Pre-owned - Good",
-    "price": 103.77,
-    "shipping_cost": 0.0,
-    "landed_cost": 111.55274999999999,
-    "estimated_value_low": 200,
-    "estimated_value_high": 450,
-    "net_profit_low": 48.94725000000001,
-    "net_profit_high": 261.44725,
-    "discount_pct": 44.223625000000006,
-    "url": "https://www.ebay.com/itm/307267953226?_skw=Seiko+Lord+Matic&hash=item478a98e24a:g:sXAAAeSwUQ5q7G2c",
-    "image_url": "https://i.ebayimg.com/images/g/sXAAAeSwUQ5q7G2c/s-l225.jpg",
-    "seller_username": "mar-733827",
-    "seller_feedback_score": 48,
-    "date_found": "2026-11-07T17:58:16.601249+00:00"
-  },
-  {
     "id": "v1|407346974116|0",
     "category": "cameras",
     "title": "Pentax K1000 SLR Film Camera Body #G553",
@@ -9498,5 +9479,24 @@
     "seller_username": "riversideguitarworksjapan",
     "seller_feedback_score": 17940,
     "date_found": "2026-12-24T21:49:19.591451+00:00"
+  },
+  {
+    "id": "v1|840247939168|0",
+    "category": "watches",
+    "title": "Working SEIKO Lord Matic LM 5606 7000 Automatic ST 002",
+    "condition": "Pre-owned - Good",
+    "price": 117.77,
+    "shipping_cost": 30.0,
+    "landed_cost": 158.85275,
+    "estimated_value_low": 200,
+    "estimated_value_high": 450,
+    "net_profit_low": 1.6472500000000139,
+    "net_profit_high": 214.14725,
+    "discount_pct": 20.573625000000007,
+    "url": "https://www.ebay.com/itm/840247939168?_skw=Seiko+Lord+Matic&hash=itemc3a2ae1060:g:~qcAAeSwRR1rLaeF",
+    "image_url": "https://i.ebayimg.com/images/g/~qcAAeSwRR1rLaeF/s-l225.jpg",
+    "seller_username": "japan_art_and_sports",
+    "seller_feedback_score": 17,
+    "date_found": "2026-12-25T01:00:23.931221+00:00"
   }
 ]
