@@ -1,24 +1,5 @@
 [
   {
-    "id": "v1|940099967655|0",
-    "category": "watches",
-    "title": "[Working Condition] SEIKO Prospex Alpinist Solar S830-00A0",
-    "condition": "Pre-owned - Good",
-    "price": 152.22,
-    "shipping_cost": 9.0,
-    "landed_cost": 173.3115,
-    "estimated_value_low": 400,
-    "estimated_value_high": 700,
-    "net_profit_low": 157.1885,
-    "net_profit_high": 412.1885,
-    "discount_pct": 56.67212500000001,
-    "url": "https://www.ebay.com/itm/940099967655?_skw=Seiko+Alpinist&hash=itemdae2531aa7:g:TKsAAeSw50dq~H2N",
-    "image_url": "https://i.ebayimg.com/images/g/TKsAAeSw50dq~H2N/s-l225.jpg",
-    "seller_username": "sunifu5678",
-    "seller_feedback_score": 180,
-    "date_found": "2026-11-17T16:46:13.651081+00:00"
-  },
-  {
     "id": "v1|237188291448|0",
     "category": "watches",
     "title": "Vintage LONGINES Conquest V.H.P. TI 174-4081 33mm Quartz Men's Watch Swiss Made",
@@ -9498,5 +9479,24 @@
     "seller_username": "horost-0",
     "seller_feedback_score": 243,
     "date_found": "2026-12-29T20:42:40.516565+00:00"
+  },
+  {
+    "id": "v1|860263444228|0",
+    "category": "watches_broad",
+    "title": "TISSOT PR516 automatic vintage genuine bracelet watch",
+    "condition": "Pre-owned - Good",
+    "price": 153.99,
+    "shipping_cost": 29.9,
+    "landed_cost": 197.68175,
+    "estimated_value_low": 252.0,
+    "estimated_value_high": 356.39,
+    "net_profit_low": 7.018249999999995,
+    "net_profit_high": 95.74974999999998,
+    "discount_pct": 21.554861111111116,
+    "url": "https://www.ebay.com/itm/860263444228?_skw=tissot+pr516&hash=itemc84bb26f04:g:lIEAAeSwOz1rLdf8",
+    "image_url": "https://i.ebayimg.com/images/g/lIEAAeSwOz1rLdf8/s-l225.jpg",
+    "seller_username": "sakura_select-6",
+    "seller_feedback_score": 90,
+    "date_found": "2026-12-29T22:35:47.762416+00:00"
   }
 ]
