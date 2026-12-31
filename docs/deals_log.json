@@ -1,24 +1,5 @@
 [
   {
-    "id": "v1|800940768020|0",
-    "category": "watches",
-    "title": "Vintage Seiko Bell-Matic 4006-7010 Automatic Alarm Black Dial 38mm Watch Japan",
-    "condition": "Pre-owned - Fair",
-    "price": 170.0,
-    "shipping_cost": 15.0,
-    "landed_cost": 198.875,
-    "estimated_value_low": 250,
-    "estimated_value_high": 500,
-    "net_profit_low": 4.125,
-    "net_profit_high": 216.625,
-    "discount_pct": 20.45,
-    "url": "https://www.ebay.com/itm/800940768020?_skw=Seiko+Bell-Matic&hash=itemba7bca3b14:g:3vwAAeSwHJBq~7lJ",
-    "image_url": "https://i.ebayimg.com/images/g/3vwAAeSwHJBq~7lJ/s-l225.jpg",
-    "seller_username": "do.or.do.not18",
-    "seller_feedback_score": 206,
-    "date_found": "2026-11-20T15:58:14.714341+00:00"
-  },
-  {
     "id": "v1|860133262593|0",
     "category": "watches",
     "title": "*EXC+5 * Longines Conquest L1.614.3 White Dial Quartz Men's Watch From JAPAN",
@@ -9498,5 +9479,24 @@
     "seller_username": "elegant_japan10",
     "seller_feedback_score": 40,
     "date_found": "2026-12-31T15:11:02.225549+00:00"
+  },
+  {
+    "id": "v1|820548846679|0",
+    "category": "watches",
+    "title": "Tissot PRX Automatic Swiss Made Men's Watch Silver Sunburst Dial Date 40mm",
+    "condition": "Pre-owned - Excellent",
+    "price": 259.99,
+    "shipping_cost": 0.0,
+    "landed_cost": 279.48924999999997,
+    "estimated_value_low": 400,
+    "estimated_value_high": 550,
+    "net_profit_low": 51.01075000000003,
+    "net_profit_high": 178.51075000000003,
+    "discount_pct": 30.127687500000004,
+    "url": "https://www.ebay.com/itm/820548846679?_skw=Tissot+PRX+quartz&hash=itembf0c85c457:g:kJ0AAeSwx3hrNqPw",
+    "image_url": "https://i.ebayimg.com/images/g/kJ0AAeSwx3hrNqPw/s-l225.jpg",
+    "seller_username": "garciaabe",
+    "seller_feedback_score": 16,
+    "date_found": "2026-12-31T20:29:51.970393+00:00"
   }
 ]
